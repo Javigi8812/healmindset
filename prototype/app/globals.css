@@ -1,0 +1,40 @@
+/* =============================================================
+   NewCo prototype · globals
+   Import del design system Healmind (tokens HSL + Baloo 2 + componentes base)
+   + tailwind + overrides mínimos específicos del prototipo.
+   ============================================================= */
+
+/* Design system: tokens de color, tipografía, spacing y componentes base */
+@import "../../design-system/index.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scroll suave por defecto */
+  html { scroll-behavior: smooth; }
+
+  /* Hairline en breakouts verticales (sidebar, columnas) */
+  .divide-soft > * + * { border-top: 1px solid hsl(var(--border)); }
+
+  /* Focus visible coherente */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}

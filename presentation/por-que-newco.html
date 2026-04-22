@@ -10,18 +10,21 @@
 
   <style>
     /* =======================================================
-       Documento A4 · 5 páginas · optimizado para lectura + PDF
+       Documento A4 · 5 páginas · cada página cabe en 297mm - padding
+       Calibrado para Chrome print. Font-size base reducido para
+       garantizar que no haya overflow en ninguna página.
        ======================================================= */
     :root {
       --page-w: 210mm;
       --page-h: 297mm;
-      --page-margin: 16mm;
+      --page-pad-y: 14mm;
+      --page-pad-x: 15mm;
     }
 
     html, body { background: hsl(var(--muted)); }
     body {
       margin: 0;
-      padding: 24px 0;
+      padding: 20px 0;
       font-family: var(--font-sans);
       color: hsl(var(--foreground));
       -webkit-font-smoothing: antialiased;
@@ -35,19 +38,19 @@
     .page {
       position: relative;
       width: var(--page-w);
-      height: var(--page-h);
-      margin: 0 auto 24px;
-      padding: var(--page-margin);
+      min-height: var(--page-h);
+      max-height: var(--page-h);
+      margin: 0 auto 18px;
+      padding: var(--page-pad-y) var(--page-pad-x);
       box-sizing: border-box;
       background: hsl(var(--background));
       box-shadow: var(--shadow-lg);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      overflow: hidden; /* marca visual de overflow en pantalla */
     }
     .page.cover {
       background: var(--gradient-hero-v);
-      box-shadow: var(--shadow-lg);
     }
 
     /* Header + footer internos */
@@ -56,27 +59,27 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
       border-bottom: 1px solid hsl(var(--border));
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.9rem;
+      flex-shrink: 0;
     }
     .page-head .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-weight: var(--fw-bold);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       letter-spacing: var(--ls-wide);
       text-transform: uppercase;
-      color: hsl(var(--foreground));
     }
     .page-head .brand .mark {
-      width: 18px; height: 18px;
-      border-radius: 6px;
+      width: 16px; height: 16px;
+      border-radius: 5px;
       background: var(--gradient-logo);
     }
     .page-head .meta {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       color: hsl(var(--muted-foreground));
       font-weight: var(--fw-semibold);
       letter-spacing: var(--ls-wide);
@@ -85,103 +88,114 @@
 
     .page-foot {
       margin-top: auto;
-      padding-top: 0.6rem;
+      padding-top: 0.5rem;
       border-top: 1px solid hsl(var(--border));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       color: hsl(var(--muted-foreground));
       letter-spacing: var(--ls-wide);
       text-transform: uppercase;
       font-weight: var(--fw-semibold);
+      flex-shrink: 0;
     }
 
-    /* Tipografía del documento */
+    /* Tipografía */
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.7rem;
+      gap: 0.45rem;
+      font-size: 0.65rem;
       font-weight: var(--fw-bold);
       letter-spacing: var(--ls-wide);
       text-transform: uppercase;
       color: hsl(var(--brand-violet-700));
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
     .eyebrow::before {
       content: "";
-      width: 1.5rem;
+      width: 1.4rem;
       height: 2px;
       background: hsl(var(--brand-violet-700));
       border-radius: 9999px;
     }
 
     h1.doc-title {
-      font-size: 2rem;
-      line-height: 1.08;
+      font-size: 1.6rem;
+      line-height: 1.1;
       font-weight: var(--fw-extra);
       letter-spacing: -0.02em;
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.4rem;
+      max-width: 32ch;
     }
     h1.cover-title {
-      font-size: 2.6rem;
-      line-height: 1.02;
+      font-size: 2.25rem;
+      line-height: 1.04;
       font-weight: var(--fw-extra);
       letter-spacing: -0.03em;
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.6rem;
+      max-width: 16ch;
     }
     h2.doc-h2 {
-      font-size: 1.25rem;
+      font-size: 1rem;
       line-height: 1.2;
       font-weight: var(--fw-bold);
-      margin: 1.25rem 0 0.4rem;
+      margin: 0.85rem 0 0.3rem;
       letter-spacing: -0.01em;
     }
     h3.doc-h3 {
-      font-size: 0.95rem;
-      line-height: 1.25;
+      font-size: 0.82rem;
+      line-height: 1.2;
       font-weight: var(--fw-semibold);
-      margin: 0 0 0.2rem;
+      margin: 0 0 0.15rem;
+      letter-spacing: -0.005em;
     }
 
     .lede {
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: hsl(var(--muted-foreground));
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: hsl(var(--neutral-700));
       max-width: 62ch;
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.6rem;
+    }
+    .lede-cover {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: hsl(var(--neutral-800));
+      max-width: 54ch;
+      margin: 0;
     }
 
     p {
-      font-size: 0.85rem;
-      line-height: 1.55;
-      margin: 0 0 0.55rem;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      margin: 0 0 0.45rem;
     }
 
     p strong { color: hsl(var(--foreground)); font-weight: var(--fw-bold); }
     em { font-style: italic; color: hsl(var(--brand-violet-800)); font-weight: var(--fw-medium); }
 
-    ul, ol { margin: 0.25rem 0 0.5rem 0; padding: 0; list-style: none; }
+    ul, ol { margin: 0.2rem 0 0.35rem 0; padding: 0; list-style: none; }
     ul li, ol li {
       position: relative;
-      padding-left: 1.1rem;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      margin: 0.25rem 0;
+      padding-left: 0.95rem;
+      font-size: 0.77rem;
+      line-height: 1.4;
+      margin: 0.18rem 0;
     }
     ul li::before {
       content: "";
       position: absolute;
       left: 0;
       top: 0.55em;
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 9999px;
       background: hsl(var(--primary));
     }
 
-    /* Componentes del doc */
+    /* Componentes */
     .text-gradient {
       background-image: var(--gradient-text);
       -webkit-background-clip: text;
@@ -192,15 +206,14 @@
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.6rem;
-      font-size: 0.7rem;
+      gap: 0.3rem;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.65rem;
       font-weight: var(--fw-bold);
       border-radius: 9999px;
       background: hsl(var(--brand-violet-100));
       color: hsl(var(--brand-violet-800));
       line-height: 1;
-      letter-spacing: 0.01em;
     }
     .chip-green  { background: hsl(var(--brand-green-100));  color: hsl(var(--brand-green-800)); }
     .chip-pink   { background: hsl(var(--brand-pink-100));   color: hsl(var(--brand-pink-800)); }
@@ -209,64 +222,66 @@
     .stat-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      margin: 0.25rem 0 0.9rem;
+      gap: 0.45rem;
+      margin: 0.25rem 0 0.75rem;
     }
     .stat {
-      padding: 0.7rem 0.75rem;
+      padding: 0.55rem 0.65rem;
       border: 1px solid hsl(var(--border));
       border-radius: var(--radius-xl);
       background: hsl(var(--card));
       display: flex;
       flex-direction: column;
-      gap: 0.1rem;
+      gap: 0.05rem;
     }
     .stat .stat-eyebrow {
-      font-size: 0.6rem;
+      font-size: 0.55rem;
       font-weight: var(--fw-bold);
       letter-spacing: var(--ls-wide);
       text-transform: uppercase;
       color: hsl(var(--brand-violet-700));
     }
     .stat .stat-value {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       font-weight: var(--fw-extra);
       letter-spacing: -0.02em;
       line-height: 1;
       color: hsl(var(--foreground));
     }
     .stat .stat-label {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       color: hsl(var(--muted-foreground));
       line-height: 1.3;
     }
 
     .callout {
-      padding: 0.85rem 1rem;
-      border-left: 4px solid hsl(var(--primary));
+      padding: 0.65rem 0.85rem;
+      border-left: 3px solid hsl(var(--primary));
       background: hsl(var(--brand-green-50));
       border-radius: var(--radius-md);
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.45;
       font-style: italic;
       color: hsl(var(--neutral-800));
       font-weight: var(--fw-medium);
-      margin: 0.5rem 0;
+      margin: 0.4rem 0;
     }
     .callout.violet { border-left-color: hsl(var(--brand-violet-600)); background: hsl(var(--brand-violet-50)); }
-    .callout.pink   { border-left-color: hsl(var(--brand-pink-600));   background: hsl(var(--brand-pink-50));   }
     .callout.yellow { border-left-color: hsl(var(--brand-yellow-600)); background: hsl(var(--brand-yellow-50)); }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
 
     .card-sm {
       background: hsl(var(--card));
       border: 1px solid hsl(var(--border));
       border-radius: var(--radius-xl);
-      padding: 0.7rem 0.85rem;
+      padding: 0.55rem 0.7rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
+    .card-sm p, .card-sm ul li { font-size: 0.72rem; line-height: 1.35; }
     .card-sm.accent { border-left: 3px solid hsl(var(--primary)); }
     .card-sm.accent.violet { border-left-color: hsl(var(--brand-violet-600)); }
     .card-sm.accent.pink   { border-left-color: hsl(var(--brand-pink-600)); }
@@ -276,27 +291,29 @@
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       background: hsl(var(--card));
       border: 1px solid hsl(var(--border));
       border-radius: var(--radius-xl);
       overflow: hidden;
-      margin: 0.3rem 0 0.5rem;
+      margin: 0.25rem 0 0.45rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     table.mini thead th {
       background: hsl(var(--muted));
       font-weight: var(--fw-semibold);
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       letter-spacing: var(--ls-wide);
       text-transform: uppercase;
       text-align: left;
-      padding: 0.5rem 0.65rem;
+      padding: 0.4rem 0.55rem;
       color: hsl(var(--foreground));
     }
     table.mini tbody td {
-      padding: 0.5rem 0.65rem;
+      padding: 0.38rem 0.55rem;
       border-top: 1px solid hsl(var(--border));
-      line-height: 1.35;
+      line-height: 1.3;
       vertical-align: top;
     }
     table.mini tbody tr:first-child td { border-top: none; }
@@ -309,21 +326,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.1rem;
+      height: 1.1rem;
       border-radius: 9999px;
       background: hsl(var(--brand-green-200));
       color: hsl(var(--brand-green-900));
       font-weight: var(--fw-bold);
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       flex-shrink: 0;
-      margin-right: 0.4rem;
+      margin-right: 0.35rem;
     }
 
     .tag {
       display: inline-flex;
-      padding: 0.1rem 0.45rem;
-      font-size: 0.62rem;
+      padding: 0.08rem 0.4rem;
+      font-size: 0.56rem;
       font-weight: var(--fw-bold);
       letter-spacing: var(--ls-wide);
       text-transform: uppercase;
@@ -338,21 +355,21 @@
 
     /* Cover específico */
     .cover-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: var(--gradient-logo);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.1rem;
       box-shadow: var(--shadow-md);
     }
     .cover-meta {
       margin-top: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
     .cover-contact {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       color: hsl(var(--muted-foreground));
       letter-spacing: 0.02em;
     }
@@ -374,6 +391,8 @@
         break-after: page;
         page-break-inside: avoid;
         break-inside: avoid;
+        min-height: var(--page-h);
+        max-height: var(--page-h);
       }
       .page:last-child { page-break-after: auto; break-after: auto; }
     }
@@ -383,7 +402,7 @@
 <div class="doc">
 
   <!-- =========================================================
-       PAGE 1 · Cover + Por qué hay oportunidad
+       PAGE 1 · Cover + tesis
        ========================================================= -->
   <section class="page cover">
     <div class="page-head" style="border-bottom-color: hsl(var(--brand-violet-200) / 0.6);">
@@ -391,18 +410,18 @@
       <div class="meta">Memo breve · v1 · Abril 2026</div>
     </div>
 
-    <div style="margin-top: 1.5rem;">
+    <div style="margin-top: 1rem;">
       <div class="cover-logo"></div>
       <div class="eyebrow">Cinco páginas · una tesis</div>
       <h1 class="cover-title">Por qué <span class="text-gradient">NewCo</span>,<br/>por qué ahora.</h1>
-      <p class="lede" style="font-size: 1rem; max-width: 56ch;">
-        Hay una intersección —FUNDAE, salud mental laboral y cumplimiento PRL psicosocial— donde
-        convergen <strong>un presupuesto ya pagado</strong>, una <strong>obligación legal desatendida</strong>
-        y un <strong>problema cuantificable</strong>. Nadie la ha cubierto. NewCo se construye para ocuparla.
+      <p class="lede-cover">
+        Hay una intersección —FUNDAE, salud mental laboral y cumplimiento PRL psicosocial— donde convergen
+        <strong>un presupuesto ya pagado</strong>, una <strong>obligación legal desatendida</strong> y un
+        <strong>problema cuantificable</strong>. Nadie la ha cubierto. NewCo se construye para ocuparla.
       </p>
     </div>
 
-    <div class="stat-row" style="margin-top: 1.75rem;">
+    <div class="stat-row" style="margin-top: 1.4rem;">
       <div class="stat">
         <span class="stat-eyebrow">Mercado</span>
         <span class="stat-value">~800 M€</span>
@@ -416,22 +435,22 @@
       <div class="stat">
         <span class="stat-eyebrow">Empresas objetivo</span>
         <span class="stat-value">~190.000</span>
-        <span class="stat-label">≥50 empleados en España, con obligación psicosocial</span>
+        <span class="stat-label">≥50 empleados con obligación psicosocial</span>
       </div>
       <div class="stat">
-        <span class="stat-eyebrow">Coste neto cliente</span>
+        <span class="stat-eyebrow">Coste neto</span>
         <span class="stat-value">10–15%</span>
-        <span class="stat-label">Del PVP, tras FUNDAE e IS</span>
+        <span class="stat-label">Del PVP tras FUNDAE e IS</span>
       </div>
     </div>
 
-    <div class="callout violet" style="margin-top: 1rem;">
+    <div class="callout violet" style="margin-top: 0.6rem;">
       «El mejor producto posible en esta intersección no es el que promete lo imposible —<em>coste cero</em>—,
       sino el que <strong>hace cuadrar el excel del CFO</strong>, aguanta la gestoría y se renueva año tras año.»
     </div>
 
     <div class="cover-meta">
-      <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+      <div style="display: flex; gap: 0.3rem; flex-wrap: wrap;">
         <span class="chip chip-green">FUNDAE bonificable</span>
         <span class="chip">Vertical clínico</span>
         <span class="chip chip-yellow">PRL auditable</span>
@@ -444,7 +463,7 @@
   </section>
 
   <!-- =========================================================
-       PAGE 2 · El hueco: por qué nadie lo ha resuelto
+       PAGE 2 · El hueco
        ========================================================= -->
   <section class="page">
     <div class="page-head">
@@ -462,26 +481,22 @@
     <h2 class="doc-h2">Dinero dormido, obligación legal y un coste real</h2>
     <p>
       Primero, <strong>dinero dormido</strong>: las empresas españolas cotizan un 0,60% de su base salarial a FUNDAE cada mes.
-      Ese dinero se convierte en crédito formativo que <strong>hay que consumir antes del 31 de diciembre</strong>
-      o el Tesoro lo recupera. Aproximadamente un 40% se pierde cada año —entre 250 y 400 M€— porque las empresas
-      no encuentran oferta formativa que encaje en su realidad operativa. Es un presupuesto ya pagado, ya provisionado, recurrente:
-      el mejor contexto comercial posible.
+      Ese crédito <strong>hay que consumirlo antes del 31 de diciembre</strong> o el Tesoro lo recupera. Un ~40% se pierde cada año
+      —entre 250 y 400 M€—. Presupuesto ya pagado, provisionado, recurrente: el mejor contexto comercial posible.
     </p>
     <p>
-      Segundo, <strong>la obligación legal desatendida</strong>. La Ley 31/1995 obliga a evaluar los riesgos psicosociales
-      e implementar medidas preventivas. La ITSS ha multiplicado por <strong>cuatro</strong> las inspecciones desde 2022
-      (de 450 a ~1.800 anuales), con multas medias de 40–80 K€ y máximas hasta 600 K€. La mayoría de empresas medianas no cumple,
-      o cumple con un <em>PDF obsoleto</em> que nadie lee. La Directiva UE 2024 entra en transposición y <strong>ampliará la obligación
-      a empresas ≥20 empleados desde 2027</strong>.
+      Segundo, <strong>obligación legal desatendida</strong>. La Ley 31/1995 obliga a evaluar los riesgos psicosociales. La ITSS ha
+      <strong>multiplicado por cuatro</strong> las inspecciones desde 2022 (de 450 a ~1.800 anuales), con multas de 40–600 K€. La Directiva UE 2024
+      ampliará la obligación a empresas ≥20 empleados desde 2027.
     </p>
     <p>
-      Tercero, <strong>un coste real y cuantificable</strong>: las bajas por incapacidad temporal de origen psicológico han crecido un 40% desde 2019
-      y ya son la primera causa de absentismo en servicios, sanidad, educación y contact centers. Cada baja cuesta 5–8 K€. Es la primera vez que
-      la salud mental aparece en el cuadro de mando de la dirección financiera, no solo en el de RRHH.
+      Tercero, <strong>un coste real y cuantificable</strong>: las bajas por IT psicológica han crecido un 40% desde 2019
+      y son la primera causa de absentismo en servicios, sanidad, educación y contact centers. <strong>5–8 K€ por baja</strong>.
+      Por primera vez, la salud mental aparece en el cuadro de mando de la dirección financiera, no solo en el de RRHH.
     </p>
 
     <h2 class="doc-h2">¿Quién lo resuelve hoy? Nadie entero.</h2>
-    <p style="margin-bottom: 0.25rem;">
+    <p style="margin-bottom: 0.2rem;">
       Cada categoría del mercado actual cubre dos de las tres piezas como mucho. Ese hueco —el que cubre las tres— es el producto:
     </p>
 
@@ -492,7 +507,7 @@
           <th>FUNDAE</th>
           <th>Clínica</th>
           <th>PRL auditable</th>
-          <th>SaaS moderno</th>
+          <th>SaaS</th>
         </tr>
       </thead>
       <tbody>
@@ -516,7 +531,7 @@
   </section>
 
   <!-- =========================================================
-       PAGE 3 · Qué construimos: la tesis de producto
+       PAGE 3 · La tesis de producto
        ========================================================= -->
   <section class="page">
     <div class="page-head">
@@ -525,29 +540,29 @@
     </div>
 
     <div class="eyebrow">02 · El producto</div>
-    <h1 class="doc-title">Una plataforma SaaS <span class="text-gradient">bonificable desde el origen</span>, con base clínica y cumplimiento PRL continuo.</h1>
+    <h1 class="doc-title">Una plataforma SaaS <span class="text-gradient">bonificable desde el origen</span>, con base clínica y PRL continuo.</h1>
     <p class="lede">
-      NewCo no es una EAP con factura FUNDAE. No es un catálogo de formación con barniz clínico.
-      No es una consultora PRL con plataforma. Es una categoría distinta, diseñada desde cero para las tres dimensiones a la vez.
+      NewCo no es una EAP con factura FUNDAE. No es un catálogo con barniz clínico. No es una consultora PRL con plataforma.
+      Es una categoría distinta, diseñada desde cero para las tres dimensiones a la vez.
     </p>
 
     <h2 class="doc-h2">Cuatro principios no negociables</h2>
     <div class="grid-2">
       <div class="card-sm accent">
         <h3 class="doc-h3"><span class="num">1</span>Gestión del estrés, no «salud mental»</h3>
-        <p style="margin: 0.25rem 0 0;">«Salud mental» activa estigma y bloquea comités. Vendemos <strong>formación en gestión del estrés, bienestar emocional y rendimiento sostenible</strong>. La base clínica está debajo; la envoltura es formación corporativa.</p>
+        <p style="margin: 0.2rem 0 0;">«Salud mental» activa estigma y bloquea comités. Vendemos <strong>formación en gestión del estrés y bienestar emocional</strong>. La base clínica está debajo; la envoltura es formación corporativa.</p>
       </div>
       <div class="card-sm accent violet">
         <h3 class="doc-h3"><span class="num" style="background:hsl(var(--brand-violet-200));color:hsl(var(--brand-violet-900));">2</span>Todo es formación, todo es FUNDAE</h3>
-        <p style="margin: 0.25rem 0 0;">Cada capacidad se diseña como acción bonificable bajo RD 694/2017 <strong>desde el origen</strong>, no se «reempaqueta» después. Objetivo: 80–85% del ticket bonificable (vs. 30–40% de EAPs).</p>
+        <p style="margin: 0.2rem 0 0;">Cada capacidad se diseña como acción bonificable bajo RD 694/2017 <strong>desde el origen</strong>. Objetivo: 80–85% del ticket bonificable vs. 30–40% de EAPs.</p>
       </div>
       <div class="card-sm accent pink">
         <h3 class="doc-h3"><span class="num" style="background:hsl(var(--brand-pink-200));color:hsl(var(--brand-pink-900));">3</span>Honestidad fiscal frente al CFO</h3>
-        <p style="margin: 0.25rem 0 0;">No vendemos «coste cero». Vendemos <strong>«hasta 85% bonificable + resto deducible en IS, neto 10–15% del PVP»</strong>. La frase resiste gestoría, CFO y la segunda reunión.</p>
+        <p style="margin: 0.2rem 0 0;">No vendemos «coste cero». Vendemos <strong>«hasta 85% bonificable + resto deducible en IS, neto 10–15%»</strong>. Resiste gestoría, CFO y la segunda reunión.</p>
       </div>
       <div class="card-sm accent yellow">
         <h3 class="doc-h3"><span class="num" style="background:hsl(var(--brand-yellow-200));color:hsl(var(--brand-yellow-900));">4</span>Licencia anual, no suscripción</h3>
-        <p style="margin: 0.25rem 0 0;">Packs de 50/150/500/1.000+ licencias. El modelo que entienden las gestorías FUNDAE, activa el crédito de golpe y se ancla al <strong>ciclo presupuestario anual</strong> de RRHH.</p>
+        <p style="margin: 0.2rem 0 0;">Packs de 50/150/500/1.000+ licencias. Modelo que entienden las gestorías FUNDAE y se ancla al <strong>ciclo presupuestario anual</strong> de RRHH.</p>
       </div>
     </div>
 
@@ -555,36 +570,34 @@
     <table class="mini">
       <thead>
         <tr>
-          <th style="width: 28%;">Capacidad</th>
+          <th style="width: 30%;">Capacidad</th>
           <th>Cómo se entrega</th>
           <th style="width: 14%;">Bonificable</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>Autodiagnóstico psicosocial IA</strong></td><td>Cuestionario adaptativo CoPsoQ-istas21 + FPSICO, 12–18 min, móvil/web.</td><td><span class="tag g">100%</span></td></tr>
-        <tr><td><strong>Biblioteca micro-learning</strong></td><td>300+ píldoras de 3–7 min con rutas RAG-personalizadas por perfil y riesgo.</td><td><span class="tag g">100%</span></td></tr>
-        <tr><td><strong>Workshops facilitados</strong></td><td>Sesiones grupales síncronas con psicólogos colegiados.</td><td><span class="tag g">100%*</span></td></tr>
-        <tr><td><strong>Acompañamiento 1-a-1</strong></td><td>Tutorización individual vinculada a acción formativa (no terapia).</td><td><span class="tag g">100%*</span></td></tr>
-        <tr><td><strong>Dashboard + Informe PRL</strong></td><td>Panel RRHH + informe psicosocial auditable por ITSS.</td><td><span class="tag v">Valor añadido</span></td></tr>
+        <tr><td><strong>Autodiagnóstico IA</strong></td><td>Cuestionario adaptativo CoPsoQ-istas21 + FPSICO, 12–18 min.</td><td><span class="tag g">100%</span></td></tr>
+        <tr><td><strong>Micro-learning</strong></td><td>300+ píldoras de 3–7 min, rutas RAG-personalizadas.</td><td><span class="tag g">100%</span></td></tr>
+        <tr><td><strong>Workshops facilitados</strong></td><td>Sesiones síncronas con psicólogos colegiados.</td><td><span class="tag g">100%*</span></td></tr>
+        <tr><td><strong>Acompañamiento 1-a-1</strong></td><td>Tutorización individual vinculada a acción formativa.</td><td><span class="tag g">100%*</span></td></tr>
+        <tr><td><strong>Dashboard + Informe PRL</strong></td><td>Panel RRHH + informe auditable por ITSS.</td><td><span class="tag v">Valor añadido</span></td></tr>
       </tbody>
     </table>
-    <p style="font-size: 0.7rem; color: hsl(var(--muted-foreground)); margin: 0;">*Con diseño estricto y concierto previo FUNDAE.</p>
 
-    <h2 class="doc-h2">El cálculo que gana al CFO</h2>
-    <p>
-      <strong>Ejemplo: empresa de 200 empleados, pack M (15.000 €).</strong>
-      Crédito FUNDAE estimado ~24.000 € → bonificación aplicable ~12.750 € (≈85%) → coste bruto ~2.250 € →
-      deducción IS (25%) ~560 € → <strong class="text-gradient" style="font-size: 1.05em;">coste neto final ~1.690 € (≈11% del PVP)</strong>. Cualquier gestoría lo replica con datos reales del cliente en 10 minutos.
-    </p>
+    <div class="callout" style="margin-top: 0.3rem;">
+      <strong>Ejemplo · 200 empleados · Pack M (15.000 €):</strong> bonificación ~12.750 € (≈85%) → coste bruto ~2.250 € →
+      deducción IS (25%) ~560 € → <strong class="text-gradient" style="font-style: normal;">coste neto ~1.690 € (≈11% del PVP)</strong>.
+      Cualquier gestoría lo replica con datos reales del cliente en 10 minutos.
+    </div>
 
     <div class="page-foot">
-      <span>NewCo · Memo «Por qué» · v1</span>
+      <span>NewCo · Memo «Por qué» · v1 · *con concierto previo FUNDAE</span>
       <span>3 / 5</span>
     </div>
   </section>
 
   <!-- =========================================================
-       PAGE 4 · Por qué gana: moat + unit economics
+       PAGE 4 · Moat + unit economics
        ========================================================= -->
   <section class="page">
     <div class="page-head">
@@ -593,80 +606,69 @@
     </div>
 
     <div class="eyebrow">03 · Por qué es defendible</div>
-    <h1 class="doc-title">Un moat por capas, <span class="text-gradient">que no se compra con dinero</span>.</h1>
+    <h1 class="doc-title">Un moat <span class="text-gradient">por capas</span>, que no se compra con dinero.</h1>
     <p class="lede">
-      Diseñar cada capacidad como acción FUNDAE desde el origen da <strong>12–18 meses de ventaja</strong>.
-      Luego la red clínica, los datos sectoriales y las relaciones institucionales hacen el resto. Ninguna capa es suficiente sola; las cuatro juntas, sí.
+      Diseñar cada capacidad como acción FUNDAE desde el origen da <strong>12–18 meses de ventaja</strong>. Luego la red clínica,
+      los datos sectoriales y las relaciones institucionales hacen el resto. Las cuatro capas juntas, sí funcionan.
     </p>
 
-    <div class="grid-4">
+    <div class="grid-2">
       <div class="card-sm accent">
         <span class="tag g">Capa 1 · 0–12 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">FUNDAE-compliant desde origen</h3>
-        <p style="margin: 0.25rem 0 0;">Igualar requiere rediseñar el producto entero, no añadir módulo. Clasing no tiene clínica; Ifeel no tiene FUNDAE.</p>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">FUNDAE-compliant desde origen</h3>
+        <p style="margin: 0.15rem 0 0;">Igualar requiere rediseñar el producto entero. Clasing no tiene clínica; Ifeel no tiene FUNDAE.</p>
       </div>
       <div class="card-sm accent violet">
         <span class="tag v">Capa 2 · 12–24 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">Red clínica · 100+ psicólogos</h3>
-        <p style="margin: 0.25rem 0 0;">Onboarding propio, evaluación continua y revshare transparente. Un entrante en 2027 necesita 18 meses para replicar.</p>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">Red clínica · 100+ psicólogos</h3>
+        <p style="margin: 0.15rem 0 0;">Onboarding propio, evaluación continua y revshare transparente. Un entrante necesita 18 meses.</p>
       </div>
       <div class="card-sm accent yellow">
         <span class="tag y">Capa 3 · 24–36 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">Datos psicosociales sectoriales</h3>
-        <p style="margin: 0.25rem 0 0;">A partir de 100–150 empresas: observatorio vendible a consultoras, mutuas y asociaciones sectoriales. No se compra: se acumula.</p>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">Datos psicosociales sectoriales</h3>
+        <p style="margin: 0.15rem 0 0;">Con 100–150 empresas: observatorio vendible a consultoras y mutuas. No se compra, se acumula.</p>
       </div>
       <div class="card-sm accent pink">
         <span class="tag p">Capa 4 · 24–48 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">Relaciones institucionales</h3>
-        <p style="margin: 0.25rem 0 0;">Acuerdos marco con mutuas top-5. Rara vez abren dos proveedores en paralelo. Ese «slot» se ocupa una vez.</p>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">Relaciones institucionales</h3>
+        <p style="margin: 0.15rem 0 0;">Acuerdos marco con mutuas top-5. Rara vez abren dos proveedores en paralelo.</p>
       </div>
     </div>
 
-    <h2 class="doc-h2">Unit economics defendibles en due diligence</h2>
-    <p>
-      Números conservadores frente a la primera versión del memo, pero sostenibles. La mejora año a año
-      viene de <strong>upsell de pack</strong> (el cliente M pasa a L cuando crece plantilla) y <strong>cross-sell de módulos</strong>
-      bonificables —onboarding, liderazgo consciente, mediación— sobre la misma base instalada.
-    </p>
-
+    <h2 class="doc-h2">Unit economics defendibles</h2>
     <table class="mini">
       <thead>
-        <tr>
-          <th>Métrica</th>
-          <th>Año 1</th>
-          <th>Año 2</th>
-          <th>Año 3</th>
-        </tr>
+        <tr><th>Métrica</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>ARPA (ticket medio anual)</strong></td><td>10.000 €</td><td>14.000 €</td><td>18.000 €</td></tr>
+        <tr><td><strong>ARPA (ticket medio)</strong></td><td>10.000 €</td><td>14.000 €</td><td>18.000 €</td></tr>
         <tr><td><strong>Margen bruto</strong></td><td>60%</td><td>68%</td><td>74%</td></tr>
-        <tr><td><strong>CAC blended</strong></td><td>5.000 €</td><td>4.000 €</td><td>3.000 €</td></tr>
-        <tr><td><strong>Payback · Churn logo</strong></td><td>10 m · 18%</td><td>6 m · 12%</td><td>4 m · 9%</td></tr>
+        <tr><td><strong>CAC blended · Payback</strong></td><td>5.000 € · 10 m</td><td>4.000 € · 6 m</td><td>3.000 € · 4 m</td></tr>
+        <tr><td><strong>Churn anual (logo)</strong></td><td>18%</td><td>12%</td><td>9%</td></tr>
         <tr class="highlight"><td><strong>LTV / CAC</strong></td><td>3,5×</td><td>9×</td><td>22×</td></tr>
       </tbody>
     </table>
+    <p style="font-size: 0.7rem; color: hsl(var(--muted-foreground)); margin: 0 0 0.3rem;">
+      Mejora año a año por upsell de pack (M→L al crecer plantilla) y cross-sell de módulos bonificables sobre la misma base instalada.
+    </p>
 
     <h2 class="doc-h2">Y si FUNDAE cambia, no morimos</h2>
-    <p>
-      Un producto robusto debe sobrevivir a un recorte del crédito FUNDAE. Tenemos <strong>tres palancas de defensa</strong> independientes:
-    </p>
     <div class="grid-3">
       <div class="card-sm">
-        <span class="chip chip-green">Palanca 1</span>
-        <p style="margin: 0.35rem 0 0;"><strong>PRL pura.</strong> El informe psicosocial tiene valor propio: es obligación legal con multa. Ticket sostenible sin bonificación: 3–5 K€.</p>
+        <span class="chip chip-green">Palanca 1 · PRL pura</span>
+        <p style="margin: 0.25rem 0 0;">El informe psicosocial tiene valor propio: obligación legal con multa. <strong>Ticket 3–5 K€</strong> sin bonificación.</p>
       </div>
       <div class="card-sm">
-        <span class="chip">Palanca 2</span>
-        <p style="margin: 0.35rem 0 0;"><strong>Deducibilidad IS.</strong> Aunque FUNDAE se recorte, el gasto de formación sigue siendo <strong>deducible al 25%</strong> en Impuesto de Sociedades.</p>
+        <span class="chip">Palanca 2 · IS</span>
+        <p style="margin: 0.25rem 0 0;">Aunque FUNDAE se recorte, la formación sigue siendo <strong>deducible al 25%</strong> en Impuesto de Sociedades.</p>
       </div>
       <div class="card-sm">
-        <span class="chip chip-yellow">Palanca 3</span>
-        <p style="margin: 0.35rem 0 0;"><strong>Datos y ROI.</strong> Con 30+ clientes acumulando reducción IT y rotación, el caso de negocio se justifica sin necesidad de bonificación.</p>
+        <span class="chip chip-yellow">Palanca 3 · Datos</span>
+        <p style="margin: 0.25rem 0 0;">Con 30+ clientes acumulando reducción IT y rotación, el caso de negocio se justifica <strong>sin bonificación</strong>.</p>
       </div>
     </div>
 
-    <div class="callout" style="margin-top: 0.75rem;">
+    <div class="callout" style="margin-top: 0.5rem;">
       «FUNDAE es el acelerador, no la razón de ser. Si desaparece, el producto se ralentiza. <strong>No muere.</strong>»
     </div>
 
@@ -677,7 +679,7 @@
   </section>
 
   <!-- =========================================================
-       PAGE 5 · Por qué ahora + qué haremos primero
+       PAGE 5 · Por qué ahora + ejecución
        ========================================================= -->
   <section class="page">
     <div class="page-head">
@@ -686,80 +688,74 @@
     </div>
 
     <div class="eyebrow">04 · Timing y ejecución</div>
-    <h1 class="doc-title">Cinco vientos de cola, <span class="text-gradient">todos alineados por primera vez</span>.</h1>
+    <h1 class="doc-title">Cuatro vientos de cola, <span class="text-gradient">alineados por primera vez</span>.</h1>
     <p class="lede">
-      Cada uno de estos cinco movimientos ya existía por separado. Lo nuevo —y lo que hace hoy distinto— es que empujan
-      en la <strong>misma dirección a la vez</strong>.
+      Cada uno existía por separado. Lo nuevo —y lo que hace hoy distinto— es que empujan en la <strong>misma dirección a la vez</strong>.
     </p>
 
     <div class="grid-4">
       <div class="card-sm">
         <span class="tag y">Cultural</span>
-        <p style="margin: 0.3rem 0 0;"><strong>72%</strong> de empresas ≥100 emp. tiene ya iniciativa de bienestar (Adecco 2025). Ninguna consolidada ni con cumplimiento legal integrado.</p>
+        <p style="margin: 0.25rem 0 0;"><strong>72%</strong> de empresas ≥100 emp. con iniciativa de bienestar (Adecco 2025). Ninguna consolidada.</p>
       </div>
       <div class="card-sm">
         <span class="tag v">Regulatorio</span>
-        <p style="margin: 0.3rem 0 0;"><strong>×4 inspecciones</strong> ITSS desde 2022. Directiva UE 2024 amplía obligación psicosocial a ≥20 empleados desde 2027.</p>
+        <p style="margin: 0.25rem 0 0;"><strong>×4 inspecciones</strong> ITSS desde 2022. Directiva UE 2024 amplía a ≥20 emp. en 2027.</p>
       </div>
       <div class="card-sm">
         <span class="tag g">Técnico</span>
-        <p style="margin: 0.3rem 0 0;">RAG sobre corpus clínico validado sube completion del <strong>8–15% al 40–55%</strong>. Cambia la economía del producto.</p>
+        <p style="margin: 0.25rem 0 0;">RAG sobre corpus clínico sube completion del <strong>8–15% al 40–55%</strong>.</p>
       </div>
       <div class="card-sm">
-        <span class="tag p">Retención + FUNDAE</span>
-        <p style="margin: 0.3rem 0 0;">Gen Z no tolera cultura tóxica: coste sustitución &gt; coste retención. Y tras la reforma de tipos 2024, hay <strong>más crédito FUNDAE dormido</strong>.</p>
+        <span class="tag p">FUNDAE ↑</span>
+        <p style="margin: 0.25rem 0 0;">Tras la reforma de tipos 2024, <strong>más crédito dormido</strong> que activar.</p>
       </div>
     </div>
 
     <h2 class="doc-h2">Qué haremos primero: secuencia reposada</h2>
     <p>
-      No hay prisa. Un producto en esta intersección vale más si se construye bien que si se construye rápido.
-      Tres fases amplias optimizadas por <strong>validación</strong>, no por hitos mensuales artificiales.
+      No hay prisa. Un producto en esta intersección vale más si se construye bien. Tres fases amplias optimizadas por <strong>validación</strong>,
+      no por hitos mensuales artificiales.
     </p>
 
     <div class="grid-3">
       <div class="card-sm accent yellow">
         <span class="tag y">Fase 1 · 0–9 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">Descubrimiento + piloto</h3>
-        <ul style="margin: 0.25rem 0 0;">
-          <li>v1 con 3 capacidades; un vertical (contact centers, sanidad, educación o transporte)</li>
-          <li>5–8 clientes pagando + primera bonificación cobrada</li>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">Descubrimiento + piloto</h3>
+        <ul style="margin: 0.2rem 0 0;">
+          <li>v1 con 3 capacidades · un vertical</li>
+          <li>5–8 clientes · 1ª bonificación cobrada</li>
           <li>Concierto previo FUNDAE iniciado</li>
         </ul>
       </div>
       <div class="card-sm accent violet">
         <span class="tag v">Fase 2 · 9–24 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">Validación de canal</h3>
-        <ul style="margin: 0.25rem 0 0;">
-          <li>3–5 gestorías FUNDAE como distribuidor (revshare 20–25%)</li>
-          <li>Marketplace clínico · 30–50 psicólogos</li>
-          <li>25–40 clientes · ARR 350–550 K€ · churn &lt;15%</li>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">Validación de canal</h3>
+        <ul style="margin: 0.2rem 0 0;">
+          <li>3–5 gestorías FUNDAE (revshare 20–25%)</li>
+          <li>Marketplace · 30–50 psicólogos</li>
+          <li>25–40 clientes · ARR 350–550 K€</li>
         </ul>
       </div>
       <div class="card-sm accent">
         <span class="tag g">Fase 3 · 24–42 m</span>
-        <h3 class="doc-h3" style="margin-top: 0.35rem;">Consolidación</h3>
-        <ul style="margin: 0.25rem 0 0;">
-          <li>2–3 acuerdos marco con mutuas top-5</li>
-          <li>Enterprise directo y HR-tech marketplaces</li>
+        <h3 class="doc-h3" style="margin-top: 0.25rem;">Consolidación</h3>
+        <ul style="margin: 0.2rem 0 0;">
+          <li>2–3 acuerdos marco · mutuas top-5</li>
+          <li>Enterprise directo + HR-tech</li>
           <li>100–150 clientes · ARR 1,5–2 M€</li>
         </ul>
       </div>
     </div>
 
-    <h2 class="doc-h2">Cinco decisiones que distinguen la v2 del proyecto</h2>
-    <ol style="counter-reset: step;">
-      <li><strong>Mensaje fiscal honesto</strong> —«hasta 85% bonificable + resto deducible»— en lugar de «coste cero». Aguanta CFO, gestoría y tiempo.</li>
-      <li><strong>Blindaje FUNDAE explícito</strong>: entidad organizadora acreditada, concierto previo, dictamen técnico por acción, simulacros de auditoría cada 6 meses.</li>
-      <li><strong>Secuencia reposada</strong>: tres fases de 9, 15 y 18 meses. La validación manda sobre el calendario.</li>
+    <h2 class="doc-h2">Cinco decisiones que distinguen la v2</h2>
+    <ol>
+      <li><strong>Mensaje fiscal honesto</strong> —«hasta 85% bonificable + resto deducible»— en lugar de «coste cero».</li>
+      <li><strong>Blindaje FUNDAE explícito</strong>: entidad organizadora, concierto previo, dictamen técnico por acción.</li>
+      <li><strong>Secuencia reposada</strong>: tres fases de 9, 15 y 18 meses. Validación &gt; calendario.</li>
       <li><strong>Foco vertical en fase 1</strong>: elegir un sector antes de extender horizontalmente.</li>
-      <li><strong>Moat construido por capas</strong>: cumplimiento → red clínica → datos → relaciones institucionales. Cada capa compra tiempo para la siguiente.</li>
+      <li><strong>Moat por capas</strong>: cumplimiento → red clínica → datos → relaciones institucionales.</li>
     </ol>
-
-    <div class="callout violet" style="margin-top: 0.6rem;">
-      «El mejor producto posible no es el más ambicioso al inicio, sino el que convierte <strong>cumplimiento regulatorio en hábito</strong>
-      y <strong>datos en moat</strong>. Eso se construye con tiempo, no con velocidad.»
-    </div>
 
     <div class="page-foot">
       <span>javier@performanze.io · NewCo · v1 · Abril 2026 · Confidencial</span>

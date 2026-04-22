@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8B5CF6" />
+  <title>Healmind — Design System Preview</title>
+  <link rel="stylesheet" href="./index.css" />
+  <style>
+    /* Página de preview solamente — no forma parte del DS */
+    .ds-page { min-height: 100vh; }
+    .ds-hero  { background: var(--gradient-hero); }
+    .ds-nav   {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem var(--container-px);
+      max-width: var(--container-max); margin-inline: auto;
+    }
+    .ds-logo  { display: flex; align-items: center; gap: .65rem; font-weight: 800; font-size: 1.15rem; }
+    .ds-logo-mark {
+      width: 2rem; height: 2rem; border-radius: 999px;
+      background: var(--gradient-logo);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.55);
+    }
+
+    .ds-hero-inner {
+      max-width: 880px; margin-inline: auto;
+      text-align: center;
+      padding: clamp(2rem, 8vw, 5rem) var(--container-px);
+    }
+
+    .ds-section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .ds-section h2 { margin: 0 0 .25rem; }
+    .ds-section .lead { margin: 0 0 2rem; max-width: 60ch; }
+
+    .swatch-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .swatch {
+      display: flex; flex-direction: column; gap: .25rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--card));
+    }
+    .swatch-chip { height: 72px; }
+    .swatch-meta { padding: .5rem .65rem; font-size: .75rem; }
+    .swatch-meta b { display: block; font-size: .8rem; font-weight: 600; }
+    .swatch-meta code { color: hsl(var(--muted-foreground)); font-size: .7rem; }
+
+    .scale-row { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: 1rem; padding: .75rem 0; border-bottom: 1px dashed hsl(var(--border)); }
+    .scale-row code { font-size: .75rem; color: hsl(var(--muted-foreground)); }
+
+    .showcase {
+      display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      align-items: start;
+    }
+
+    .demo-card .avatar {
+      width: 64px; height: 64px; border-radius: 999px;
+      background: var(--gradient-logo);
+      margin-bottom: .75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .row-gap-2 { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="ds-page">
+
+    <!-- Nav + Hero -->
+    <header class="ds-hero">
+      <nav class="ds-nav">
+        <div class="ds-logo">
+          <span class="ds-logo-mark" aria-hidden="true"></span>
+          Healmind
+        </div>
+        <div class="row-gap-2">
+          <button class="btn btn-ghost">Entrar</button>
+          <button class="btn btn-primary">Empieza gratis</button>
+        </div>
+      </nav>
+
+      <div class="ds-hero-inner">
+        <h1>
+          El <span class="text-gradient">design system</span> de Healmind,
+          limpio y extraído del producto
+        </h1>
+        <p class="lead" style="margin-top: 1rem;">
+          Tokens de color, tipografía Baloo 2, radii, sombras y componentes
+          base. Todo importable desde <code>design-system/index.css</code>.
+        </p>
+        <div class="row-gap-2" style="justify-content: center; margin-top: 1.5rem;">
+          <button class="btn btn-primary btn-lg">Agenda una demo</button>
+          <button class="btn btn-secondary btn-lg">▶ Ver vídeo</button>
+        </div>
+        <div style="margin-top: 1.25rem;">
+          <span class="chip">Como terapeuta</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Paleta -->
+    <section class="container ds-section">
+      <h2 class="h2">Color</h2>
+      <p class="lead">Neutrales + cuatro gamas de marca, más tokens semánticos.</p>
+
+      <h3 class="h4" style="margin-top: 1.5rem;">Neutrales</h3>
+      <div class="swatch-grid">
+        <!-- neutrales -->
+        <!-- generado a mano para que el preview sea estático -->
+        <!-- cada chip usa hsl(var(--neutral-xxx)) -->
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-0))"></div><div class="swatch-meta"><b>neutral/0</b><code>#ffffff</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-50))"></div><div class="swatch-meta"><b>50</b><code>0 0% 96%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-100))"></div><div class="swatch-meta"><b>100</b><code>0 0% 91%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-200))"></div><div class="swatch-meta"><b>200</b><code>0 0% 82%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-300))"></div><div class="swatch-meta"><b>300</b><code>0 0% 69%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-400))"></div><div class="swatch-meta"><b>400</b><code>0 0% 53%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-500))"></div><div class="swatch-meta"><b>500</b><code>0 0% 42%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-600))"></div><div class="swatch-meta"><b>600</b><code>0 0% 37%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-700))"></div><div class="swatch-meta"><b>700</b><code>0 0% 31%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-800))"></div><div class="swatch-meta"><b>800</b><code>0 0% 27%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-900))"></div><div class="swatch-meta"><b>900</b><code>0 0% 24%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--neutral-950))"></div><div class="swatch-meta"><b>950</b><code>0 0% 1%</code></div></div>
+      </div>
+
+      <h3 class="h4" style="margin-top: 2rem;">Brand — Green (primario)</h3>
+      <div class="swatch-grid" id="brand-green"></div>
+
+      <h3 class="h4" style="margin-top: 2rem;">Brand — Violet (secundario)</h3>
+      <div class="swatch-grid" id="brand-violet"></div>
+
+      <h3 class="h4" style="margin-top: 2rem;">Brand — Pink</h3>
+      <div class="swatch-grid" id="brand-pink"></div>
+
+      <h3 class="h4" style="margin-top: 2rem;">Brand — Yellow</h3>
+      <div class="swatch-grid" id="brand-yellow"></div>
+
+      <h3 class="h4" style="margin-top: 2rem;">Semánticos (tema claro)</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--primary))"></div>        <div class="swatch-meta"><b>primary</b><code>158 26% 49%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--secondary))"></div>      <div class="swatch-meta"><b>secondary</b><code>260 35% 69%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--accent))"></div>         <div class="swatch-meta"><b>accent</b><code>260 47% 94%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--destructive))"></div>    <div class="swatch-meta"><b>destructive</b><code>0 84% 60%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--muted))"></div>          <div class="swatch-meta"><b>muted</b><code>0 0% 96%</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--border))"></div>         <div class="swatch-meta"><b>border</b><code>0 0% 91%</code></div></div>
+      </div>
+
+      <h3 class="h4" style="margin-top: 2rem;">Gradientes</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-chip" style="background:var(--gradient-hero); height:90px"></div> <div class="swatch-meta"><b>hero</b><code>yellow → violet → green</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:var(--gradient-text); height:90px"></div> <div class="swatch-meta"><b>text</b><code>green → violet</code></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:var(--gradient-logo); height:90px"></div> <div class="swatch-meta"><b>logo</b><code>yellow → pink → violet</code></div></div>
+      </div>
+    </section>
+
+    <!-- Tipografía -->
+    <section class="container ds-section">
+      <h2 class="h2">Tipografía</h2>
+      <p class="lead">Baloo 2 (variable 400–800), con fallback a Arial.</p>
+
+      <div class="scale-row"><code>h1 / 5xl · bold</code><h1 style="margin:0;">La ansiedad se puede tratar mejor.</h1></div>
+      <div class="scale-row"><code>h2 / 4xl · bold</code><h2 style="margin:0;">Confían en nosotros</h2></div>
+      <div class="scale-row"><code>h3 / 2xl · semibold</code><h3 style="margin:0;">Gestión integral de datos del paciente</h3></div>
+      <div class="scale-row"><code>lead / lg</code><p class="lead" style="margin:0;">Profesionales que ya forman parte de nuestra comunidad.</p></div>
+      <div class="scale-row"><code>body / base</code><p style="margin:0;">Transformamos las emociones en información clínica.</p></div>
+      <div class="scale-row"><code>small / sm</code><p class="small" style="margin:0;">Texto auxiliar, por ejemplo metadata.</p></div>
+      <div class="scale-row"><code>caption / xs</code><p class="caption" style="margin:0;">SECCIÓN — CAPTION</p></div>
+    </section>
+
+    <!-- Botones / Chips -->
+    <section class="container ds-section">
+      <h2 class="h2">Botones y chips</h2>
+      <p class="lead">Pill buttons (radius <code>full</code>), estilo calmado.</p>
+
+      <div class="row-gap-2" style="margin-bottom: 1.25rem;">
+        <button class="btn btn-primary">Empieza gratis</button>
+        <button class="btn btn-secondary">▶ Ver demo</button>
+        <button class="btn btn-outline">Saber más</button>
+        <button class="btn btn-ghost">Cerrar</button>
+        <button class="btn btn-icon" aria-label="Anterior">‹</button>
+        <button class="btn btn-icon" aria-label="Siguiente">›</button>
+      </div>
+
+      <div class="row-gap-2" style="margin-bottom: 1.25rem;">
+        <button class="btn btn-primary btn-sm">SM</button>
+        <button class="btn btn-primary">MD</button>
+        <button class="btn btn-primary btn-lg">LG</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+
+      <div class="row-gap-2">
+        <span class="chip">Como terapeuta</span>
+        <span class="chip chip-green">Confirmado</span>
+        <span class="chip chip-pink">En sesión</span>
+        <span class="chip chip-yellow">Próxima cita</span>
+        <span class="chip chip-muted">Beta</span>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="container ds-section">
+      <h2 class="h2">Cards</h2>
+      <p class="lead">Cantos muy redondeados, sombras suaves, mucho aire.</p>
+
+      <div class="showcase">
+        <article class="card demo-card">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3 class="h4" style="margin:.25rem 0 .5rem;">Gestión de pacientes</h3>
+          <p class="small u-muted" style="margin:0 0 1rem;">
+            Centraliza historiales, notas y evolución en un único lugar.
+          </p>
+          <button class="btn btn-secondary btn-sm">Ver más</button>
+        </article>
+
+        <article class="card demo-card">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3 class="h4" style="margin:.25rem 0 .5rem;">Autorregistros</h3>
+          <p class="small u-muted" style="margin:0 0 1rem;">
+            Captura pensamientos y emociones entre sesión y sesión.
+          </p>
+          <button class="btn btn-secondary btn-sm">Ver más</button>
+        </article>
+
+        <article class="card demo-card">
+          <div class="avatar" aria-hidden="true"></div>
+          <h3 class="h4" style="margin:.25rem 0 .5rem;">Notas con IA</h3>
+          <p class="small u-muted" style="margin:0 0 1rem;">
+            Plantillas y resúmenes automáticos tras cada consulta.
+          </p>
+          <button class="btn btn-secondary btn-sm">Ver más</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Inputs -->
+    <section class="container ds-section">
+      <h2 class="h2">Campos de formulario</h2>
+      <div class="showcase">
+        <div>
+          <label class="label" for="inp-email">Email</label>
+          <input class="input" id="inp-email" type="email" placeholder="tu@correo.com" />
+        </div>
+        <div>
+          <label class="label" for="inp-name">Nombre</label>
+          <input class="input" id="inp-name" type="text" placeholder="Tu nombre" />
+        </div>
+        <div>
+          <label class="label" for="inp-msg">Mensaje</label>
+          <input class="input" id="inp-msg" type="text" value="Hola equipo Healmind" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Radios + sombras -->
+    <section class="container ds-section">
+      <h2 class="h2">Radios y sombras</h2>
+      <div class="showcase">
+        <div class="card" style="border-radius: var(--radius-sm);">radius-sm</div>
+        <div class="card" style="border-radius: var(--radius-md);">radius-md</div>
+        <div class="card" style="border-radius: var(--radius-lg);">radius-lg (base)</div>
+        <div class="card" style="border-radius: var(--radius-2xl);">radius-2xl</div>
+        <div class="card" style="border-radius: var(--radius-full); padding:1rem 1.5rem;">radius-full</div>
+      </div>
+      <div class="showcase" style="margin-top: 1rem;">
+        <div class="card" style="box-shadow: var(--shadow-xs);">shadow-xs</div>
+        <div class="card" style="box-shadow: var(--shadow-sm);">shadow-sm</div>
+        <div class="card" style="box-shadow: var(--shadow-md);">shadow-md</div>
+        <div class="card" style="box-shadow: var(--shadow-lg);">shadow-lg</div>
+        <div class="card" style="box-shadow: var(--shadow-xl);">shadow-xl</div>
+      </div>
+    </section>
+
+    <footer class="container ds-section" style="text-align:center;">
+      <p class="small u-muted">
+        Design system extraído automáticamente de
+        <a href="https://healmind.care/es">healmind.care</a>. Solo con fines internos.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Renderiza los 10 pasos de cada escala de marca sin repetir HTML
+    const brandScale = [50,100,200,300,400,500,600,700,800,900];
+    const hsls = {
+      green:  ["159 89% 92%","159 89% 86%","159 89% 80%","159 70% 70%","159 55% 58%","159 45% 50%","159 50% 42%","159 55% 34%","159 60% 26%","159 65% 18%"],
+      violet: ["260 47% 94%","259 42% 88%","260 35% 81%","259 32% 74%","260 35% 69%","260 28% 67%","260 31% 60%","260 37% 50%","260 45% 41%","260 55% 30%"],
+      pink:   ["0 70% 95%","0 62% 89%","0 52% 83%","0 45% 76%","0 50% 72%","1 66% 77%","0 55% 63%","0 45% 53%","0 40% 43%","0 35% 33%"],
+      yellow: ["46 90% 96%","46 85% 91%","46 75% 83%","46 70% 75%","46 75% 70%","44 88% 70%","44 70% 60%","44 55% 48%","44 60% 38%","44 70% 28%"],
+    };
+    for (const brand of ["green","violet","pink","yellow"]) {
+      const host = document.getElementById("brand-" + brand);
+      host.innerHTML = brandScale.map((step, i) => `
+        <div class="swatch">
+          <div class="swatch-chip" style="background:hsl(${hsls[brand][i]})"></div>
+          <div class="swatch-meta"><b>${brand}/${step}</b><code>${hsls[brand][i]}</code></div>
+        </div>`).join("");
+    }
+  </script>
+</body>
+</html>

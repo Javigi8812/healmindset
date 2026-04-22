@@ -1,0 +1,203 @@
+/* =============================================================
+   Healmind — Componentes base
+   Patrones derivados de https://healmind.care/es
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   Botones
+   ------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color            var(--duration-base) var(--ease-out),
+    transform        var(--duration-fast) var(--ease-out),
+    box-shadow       var(--duration-base) var(--ease-out);
+  user-select: none;
+  white-space: nowrap;
+}
+.btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.btn:active        { transform: translateY(1px); }
+.btn[disabled]     { opacity: 0.5; cursor: not-allowed; }
+
+/* CTA principal "Empieza gratis" — pill verde mint */
+.btn-primary {
+  background-color: hsl(var(--brand-green-200));
+  color:            hsl(var(--brand-green-900));
+}
+.btn-primary:hover { background-color: hsl(var(--brand-green-300)); }
+
+/* Botón secundario "Ver demo" / chip "Como terapeuta" — lila suave */
+.btn-secondary {
+  background-color: hsl(var(--brand-violet-100));
+  color:            hsl(var(--brand-violet-800));
+}
+.btn-secondary:hover { background-color: hsl(var(--brand-violet-200)); }
+
+/* Botón outline */
+.btn-outline {
+  background-color: transparent;
+  color:            hsl(var(--foreground));
+  border-color:     hsl(var(--border));
+}
+.btn-outline:hover { background-color: hsl(var(--muted)); }
+
+/* Botón ghost */
+.btn-ghost {
+  background-color: transparent;
+  color:            hsl(var(--foreground));
+}
+.btn-ghost:hover { background-color: hsl(var(--muted)); }
+
+/* Botón circular (flechas del carrusel) */
+.btn-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background-color: hsl(var(--neutral-0));
+  color: hsl(var(--neutral-700));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-sm);
+}
+.btn-icon:hover { background-color: hsl(var(--neutral-50)); }
+
+/* Botón flotante (WhatsApp) */
+.btn-floating {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background-color: hsl(var(--brand-green-500));
+  color: hsl(var(--neutral-0));
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tamaños */
+.btn-sm { padding: 0.5rem 0.875rem;  font-size: var(--fs-sm); }
+.btn-lg { padding: 0.95rem 1.75rem;  font-size: var(--fs-lg); }
+
+/* -------------------------------------------------------------
+   Chip / Badge
+   ------------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.4rem 0.85rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-full);
+  background-color: hsl(var(--brand-violet-100));
+  color:            hsl(var(--brand-violet-800));
+}
+.chip-green { background-color: hsl(var(--brand-green-100)); color: hsl(var(--brand-green-800)); }
+.chip-pink  { background-color: hsl(var(--brand-pink-100));  color: hsl(var(--brand-pink-800));  }
+.chip-yellow{ background-color: hsl(var(--brand-yellow-100));color: hsl(var(--brand-yellow-900));}
+.chip-muted { background-color: hsl(var(--muted));           color: hsl(var(--muted-foreground)); }
+
+/* -------------------------------------------------------------
+   Card
+   ------------------------------------------------------------- */
+.card {
+  background-color: hsl(var(--card));
+  color:            hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-testimonial {
+  position: relative;
+  padding-top: 3.5rem; /* para el avatar que sobresale */
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-2xl);
+  padding-inline: var(--space-8);
+  padding-bottom: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+/* -------------------------------------------------------------
+   Inputs
+   ------------------------------------------------------------- */
+.input {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--input));
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow   var(--duration-base) var(--ease-out);
+}
+.input::placeholder { color: hsl(var(--muted-foreground)); }
+.input:focus {
+  outline: none;
+  border-color: hsl(var(--ring));
+  box-shadow: var(--shadow-focus);
+}
+
+.label {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: hsl(var(--foreground));
+}
+
+/* -------------------------------------------------------------
+   Layout
+   ------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+/* Hero con el gradiente de marca */
+.hero {
+  background: var(--gradient-hero);
+  padding-block: clamp(3rem, 10vw, 7rem);
+}
+
+/* Texto con gradiente (palabras destacadas del hero) */
+.text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* -------------------------------------------------------------
+   Utilidades rápidas
+   ------------------------------------------------------------- */
+.u-center   { display: flex; align-items: center; justify-content: center; }
+.u-stack    { display: flex; flex-direction: column; gap: var(--space-4); }
+.u-row      { display: flex; align-items: center;  gap: var(--space-4); }
+.u-muted    { color: hsl(var(--muted-foreground)); }
+.u-shadow   { box-shadow: var(--shadow-md); }
+.u-rounded  { border-radius: var(--radius-2xl); }

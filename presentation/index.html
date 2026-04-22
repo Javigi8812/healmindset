@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewCo — Memo de Producto · v2 · Abril 2026</title>
+  <meta name="description" content="Plataforma SaaS FUNDAE de salud mental laboral — Memo de producto v2" />
+
+  <!-- Reveal.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme" />
+
+  <!-- Healmind Design System (tokens + tipografía + componentes) -->
+  <link rel="stylesheet" href="../design-system/index.css" />
+
+  <!-- Deck theme & slide layouts -->
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./slides.css" />
+
+  <link rel="icon" href="./assets/logo-newco.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ================================================= -->
+      <!-- 1 · Cover                                          -->
+      <!-- ================================================= -->
+      <section data-background-color="transparent" data-state="cover">
+        <div class="cover-inner">
+          <div class="cover-logo" aria-hidden="true">N</div>
+          <div class="cover-eyebrow">Memo de Producto · v2 · Abril 2026 · Confidencial</div>
+          <h1 class="cover-title">
+            <span class="text-gradient">NewCo</span><br/>
+            SaaS FUNDAE de <br/>Salud Mental Laboral
+          </h1>
+          <p class="cover-tagline">
+            Plataforma de formación bonificable que además resuelve <strong>PRL psicosocial</strong>
+            como cumplimiento normativo «de regalo».
+          </p>
+          <div class="cover-meta">
+            <span class="chip chip-green">Hasta 85% bonificable</span>
+            <span class="chip">+ resto deducible en IS</span>
+            <span class="chip chip-yellow">Coste neto 10–15% del PVP</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 2 · Stats hero                                     -->
+      <!-- ================================================= -->
+      <section data-background-color="transparent" data-state="hero">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">El contexto en 4 cifras</div>
+            <h2 class="slide-title">Un presupuesto ya pagado, <span class="text-gradient">sin producto que lo active</span></h2>
+          </div>
+        </div>
+        <p class="slide-subtitle">
+          Cada año, las empresas españolas pierden el 40% del crédito FUNDAE que ya han cotizado.
+          Ese es el contexto comercial que hace posible a NewCo.
+        </p>
+        <div class="grid-4" style="margin-top: 0.5rem;">
+          <div class="stat-card">
+            <span class="stat-eyebrow">Mercado FUNDAE/año</span>
+            <span class="stat-value">~800 M€</span>
+            <span class="stat-label">SAM en sectores con obligación PRL reforzada</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-eyebrow">Crédito no consumido</span>
+            <span class="stat-value">~40%</span>
+            <span class="stat-label">Se devuelve al Tesoro cada 31 de diciembre</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-eyebrow">Empresas ≥50 emp.</span>
+            <span class="stat-value">~190.000</span>
+            <span class="stat-label">Cuentas objetivo en España con obligación PRL psicosocial</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-eyebrow">Coste neto cliente*</span>
+            <span class="stat-value">10–15%</span>
+            <span class="stat-label">Del PVP, tras bonificación FUNDAE + deducción IS</span>
+          </div>
+        </div>
+        <p class="small" style="margin-top: 1.25rem;">
+          *Tras bonificación FUNDAE (hasta 85%) y deducción en Impuesto de Sociedades (25% sobre el remanente). Cálculo replicable por cualquier gestoría.
+        </p>
+        <div class="slide-footer">NewCo · Memo v2</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 3 · Resumen ejecutivo                              -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">01 · Resumen ejecutivo</div>
+        <h2 class="slide-title">La tesis en una página</h2>
+        <p class="slide-subtitle">
+          Plataforma SaaS 100% bonificable FUNDAE especializada en gestión del estrés y salud mental laboral.
+          Vendemos packs de licencias anuales a empresas &gt;50 empleados.
+        </p>
+        <div class="grid-2" style="gap: 0.85rem;">
+          <div class="card card-accent">
+            <span class="caption">Qué vendemos</span>
+            <h3>Plataforma SaaS con 5 capacidades</h3>
+            <p>Autodiagnóstico psicosocial IA, micro-learning clínico, workshops facilitados, acompañamiento 1-a-1 y dashboard RRHH con informe PRL auditable por ITSS.</p>
+          </div>
+          <div class="card card-accent violet">
+            <span class="caption">A quién</span>
+            <h3>Empresas ≥50 empleados en España</h3>
+            <p>~190.000 cuentas objetivo que ya cotizan crédito FUNDAE y están obligadas por ley a evaluar riesgos psicosociales. Comprador: RRHH. Decisor técnico: PRL. Firmante: dirección.</p>
+          </div>
+          <div class="card card-accent pink">
+            <span class="caption">Por qué gana</span>
+            <h3>Tres palancas que nadie más junta</h3>
+            <p>Gancho FUNDAE honesto (85% bonif. + resto deducible), vertical clínico con base científica y cumplimiento PRL como subproducto auditable.</p>
+          </div>
+          <div class="card card-accent yellow">
+            <span class="caption">Mensaje clave</span>
+            <h3>Cuadrar el excel del CFO</h3>
+            <p>«El mejor producto posible no es el que promete lo imposible —coste cero—, sino el que resiste al CFO, la gestoría y la ITSS. Ese es el que se renueva año tras año.»</p>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §1</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 4 · El problema (3 vectores)                       -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">02 · El problema</div>
+        <h2 class="slide-title">Tres problemas reales, <span class="text-gradient">nadie los ha juntado</span></h2>
+        <p class="slide-subtitle">
+          Dinero dormido, obligación legal desatendida y bajas por estrés disparadas.
+          Hasta hoy, ninguna plataforma los resuelve en un solo producto.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="chip chip-yellow">2.1 · Dinero dormido</span>
+            <h3>~40% del crédito FUNDAE, sin usar</h3>
+            <p>Entre <strong>250 y 400 M€ anuales</strong> vuelven al Tesoro cada 31 de diciembre. Presupuesto ya pagado, ya provisionado y recurrente — el mejor contexto comercial posible.</p>
+          </div>
+          <div class="card">
+            <span class="chip">2.2 · Obligación desatendida</span>
+            <h3>Ley 31/1995 · multas 40–600 K€</h3>
+            <p>La ITSS multiplicó por 3 las inspecciones de riesgos psicosociales desde 2023. La mayoría de empresas medianas cumple con un <strong>PDF obsoleto</strong> que nadie lee.</p>
+          </div>
+          <div class="card">
+            <span class="chip chip-pink">2.3 · Bajas por estrés</span>
+            <h3>+40% desde 2019 · 5–8 K€/baja</h3>
+            <p>Ya es la primera causa de absentismo en servicios, sanidad, educación y contact centers. Un problema, por primera vez, <strong>cuantificable y presupuestado</strong>.</p>
+          </div>
+        </div>
+        <div class="quote violet" style="margin-top: 1rem;">
+          «Las EAPs no son bonificables. Las plataformas FUNDAE no tienen clínica. Las consultoras PRL entregan un PDF y desaparecen. Ese hueco es el producto.»
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §2</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 5 · El hueco (matriz 4 cols)                       -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">02.4 · El hueco</div>
+        <h2 class="slide-title">¿Por qué nadie lo ha resuelto todavía?</h2>
+        <p class="slide-subtitle">
+          Nadie ha juntado las tres piezas en un solo producto: activar crédito FUNDAE + entregar formación clínica de calidad + documentar cumplimiento PRL continuo.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Categoría</th>
+              <th>FUNDAE</th>
+              <th>Clínica</th>
+              <th>PRL auditable</th>
+              <th>SaaS moderno</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-strong">EAPs (Ifeel, Mindgram, Oliva)</td>
+              <td class="cell-no">No</td>
+              <td class="cell-yes">Sí</td>
+              <td class="cell-partial">Parcial</td>
+              <td class="cell-yes">Sí</td>
+            </tr>
+            <tr>
+              <td class="td-strong">FUNDAE genérico (Clasing, Euroinnova, Femxa)</td>
+              <td class="cell-yes">Sí</td>
+              <td class="cell-no">No</td>
+              <td class="cell-no">No</td>
+              <td class="cell-yes">Sí</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Servicios prevención ajenos (Prevensis, Quirón)</td>
+              <td class="cell-no">No</td>
+              <td class="cell-no">No</td>
+              <td class="cell-yes">Sí</td>
+              <td class="cell-no">No</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Wellbeing físico (Gympass, Wellhub)</td>
+              <td class="cell-no">No</td>
+              <td class="cell-no">No</td>
+              <td class="cell-no">No</td>
+              <td class="cell-yes">Sí</td>
+            </tr>
+            <tr class="row-us">
+              <td class="td-strong">NewCo</td>
+              <td class="cell-yes">Sí</td>
+              <td class="cell-yes">Sí</td>
+              <td class="cell-yes">Sí</td>
+              <td class="cell-yes">Sí</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top: 0.75rem;">
+          Somos los únicos que diseñan cada capacidad como <strong>acción formativa FUNDAE desde el origen</strong>, con contenido clínico validado y cumplimiento PRL auditable en el mismo expediente.
+        </p>
+        <div class="slide-footer">NewCo · Memo v2 · §2.4</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 6 · Tesis del producto (4 principios)              -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">03 · Tesis del producto</div>
+        <h2 class="slide-title">Cuatro principios de diseño, no negociables</h2>
+        <p class="slide-subtitle">
+          Decisiones estratégicas que distinguen el producto correcto del producto ambicioso.
+          Se priorizan supervivencia regulatoria y renovación frente a cierre rápido.
+        </p>
+        <div class="grid-2">
+          <div class="card card-accent">
+            <div class="row" style="align-items:center;gap:0.5rem;">
+              <span class="num-badge">1</span>
+              <h3 style="margin:0;">Marca: gestión del estrés, no salud mental</h3>
+            </div>
+            <p>«Salud mental» activa estigma y bloquea comités. Vendemos gestión del estrés, bienestar emocional y rendimiento sostenible. La base clínica está debajo; la envoltura es formación corporativa.</p>
+          </div>
+          <div class="card card-accent violet">
+            <div class="row" style="align-items:center;gap:0.5rem;">
+              <span class="num-badge" style="background:hsl(var(--brand-violet-200));color:hsl(var(--brand-violet-900));">2</span>
+              <h3 style="margin:0;">Todo es formación, todo es FUNDAE</h3>
+            </div>
+            <p>Cada capacidad se diseña como acción formativa bonificable bajo RD 694/2017 desde el origen. Objetivo: 80–85% del ticket bonificable vs. 30–40% de EAPs tradicionales.</p>
+          </div>
+          <div class="card card-accent pink">
+            <div class="row" style="align-items:center;gap:0.5rem;">
+              <span class="num-badge" style="background:hsl(var(--brand-pink-200));color:hsl(var(--brand-pink-900));">3</span>
+              <h3 style="margin:0;">Honestidad fiscal frente al CFO</h3>
+            </div>
+            <p>No vendemos «coste cero». Vendemos «hasta 85% FUNDAE + resto deducible en IS, neto 10–15% del PVP». La frase resiste gestoría, CFO y la segunda reunión.</p>
+          </div>
+          <div class="card card-accent yellow">
+            <div class="row" style="align-items:center;gap:0.5rem;">
+              <span class="num-badge" style="background:hsl(var(--brand-yellow-200));color:hsl(var(--brand-yellow-900));">4</span>
+              <h3 style="margin:0;">Licencia, no suscripción</h3>
+            </div>
+            <p>Packs anuales (50/150/500/1.000+). El modelo que entienden gestorías FUNDAE, activa el crédito de golpe y se ancla al ciclo presupuestario anual de RRHH.</p>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §3</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 7 · Por qué ahora                                  -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">04 · Por qué ahora</div>
+        <h2 class="slide-title">Cinco vientos de cola alineados</h2>
+        <p class="slide-subtitle">
+          Ventana cultural, presión regulatoria, nueva capacidad técnica, presión de retención y presupuesto FUNDAE al alza: todos empujan en la misma dirección por primera vez.
+        </p>
+        <div class="grid-5">
+          <div class="stat-card">
+            <span class="chip chip-yellow">Cultural</span>
+            <span class="stat-value" style="font-size:1.75rem;">72%</span>
+            <span class="stat-label">Empresas ≥100 emp. con iniciativa de bienestar (Adecco 2025). Ninguna consolidada ni integra cumplimiento legal.</span>
+          </div>
+          <div class="stat-card">
+            <span class="chip">Regulatorio</span>
+            <span class="stat-value" style="font-size:1.75rem;">x4</span>
+            <span class="stat-label">Inspecciones psicosociales ITSS: de 450 (2022) a ~1.800 (2025). Directiva UE 2024 en transposición.</span>
+          </div>
+          <div class="stat-card">
+            <span class="chip chip-green">Técnico</span>
+            <span class="stat-value" style="font-size:1.75rem;">40–55%</span>
+            <span class="stat-label">Completion con contenido RAG personalizado vs. 8–15% de cursos genéricos. Cambia la economía del producto.</span>
+          </div>
+          <div class="stat-card">
+            <span class="chip chip-pink">Retención</span>
+            <span class="stat-value" style="font-size:1.75rem;">Gen Z</span>
+            <span class="stat-label">No tolera cultura tóxica. Coste de sustitución &gt; coste del programa de retención en sectores masivos.</span>
+          </div>
+          <div class="stat-card">
+            <span class="chip chip-yellow">Presupuesto</span>
+            <span class="stat-value" style="font-size:1.75rem;">FUNDAE ↑</span>
+            <span class="stat-label">Tras la reforma de tipos 2024, el crédito no consumido ha crecido. Más presupuesto dormido que activar.</span>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §4</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 8 · El producto — 5 capacidades                    -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">05 · El producto</div>
+        <h2 class="slide-title">Cinco capacidades núcleo, <span class="text-gradient">todas bonificables</span></h2>
+        <p class="slide-subtitle">
+          Cada capacidad diseñada como acción formativa FUNDAE desde su concepción —no «reempaquetada» después—.
+          Tres superficies de usuario: empleado, RRHH, PRL.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Capacidad</th>
+              <th style="width:36%;">Cómo se entrega</th>
+              <th style="width:28%;">Modalidad FUNDAE</th>
+              <th style="width:16%;">% Bonif.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-strong">Autodiagnóstico psicosocial IA</td>
+              <td>Cuestionario adaptativo CoPsoQ-istas21 + FPSICO, 12–18 min, móvil/web. Genera plan personalizado.</td>
+              <td>Teleformación (curso de autoconocimiento y evaluación)</td>
+              <td class="td-num"><span class="tag green">100%</span></td>
+            </tr>
+            <tr>
+              <td class="td-strong">Biblioteca micro-learning</td>
+              <td>300+ píldoras de 3–7 min sobre estrés, sueño, ansiedad, liderazgo consciente. Rutas RAG-personalizadas.</td>
+              <td>Teleformación estándar con evaluación final</td>
+              <td class="td-num"><span class="tag green">100%</span></td>
+            </tr>
+            <tr>
+              <td class="td-strong">Workshops facilitados</td>
+              <td>Sesiones grupales síncronas (virtual o presencial) con psicólogos colegiados, 60–90 min.</td>
+              <td>Aula virtual / Formación presencial con facilitador acreditado</td>
+              <td class="td-num"><span class="tag green">100%*</span></td>
+            </tr>
+            <tr>
+              <td class="td-strong">Acompañamiento 1-a-1</td>
+              <td>Sesiones individuales de tutorización asociadas a acción formativa concreta — no terapia clínica.</td>
+              <td>Tutorización individualizada vinculada a teleformación</td>
+              <td class="td-num"><span class="tag green">100%*</span></td>
+            </tr>
+            <tr>
+              <td class="td-strong">Dashboard + Informe PRL</td>
+              <td>Panel RRHH con KPIs bienestar, engagement, riesgo. Informe PRL psicosocial auditable ITSS.</td>
+              <td>Subproducto administrativo — incluido en la licencia</td>
+              <td class="td-num"><span class="tag violet">Valor añadido</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top: 0.6rem;">*Con diseño estricto y concierto previo FUNDAE.</p>
+        <div class="slide-footer">NewCo · Memo v2 · §5.1</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 9 · Metodología clínica + stack técnico            -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">05.2 – 05.3 · Moat clínico y técnico</div>
+        <h2 class="slide-title">El moat real: rigor clínico y coste marginal 1–2 €/mes</h2>
+        <p class="slide-subtitle">
+          Cualquier competidor clona una UI en 6 meses. Nadie clona 20 años de literatura clínica bien implementada ni un pipeline RAG afinado sobre corpus validado.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="chip">Metodología clínica</span>
+            <h3>Cinco pilares no negociables</h3>
+            <ul>
+              <li><strong>Comité clínico de validación:</strong> 2 psicólogos colegiados + 1 médico del trabajo por contenido sensible.</li>
+              <li><strong>Modelos basados en evidencia:</strong> CBT, ACT, mindfulness clínico, psicoeducación. Cero pseudociencia.</li>
+              <li><strong>Instrumentos estándar:</strong> CoPsoQ-istas21, FPSICO, WHO-5, PHQ-9 adaptado. Todo referenciable.</li>
+              <li><strong>Protocolos de derivación:</strong> criterios claros a atención sanitaria + disclaimer «es formación, no terapia».</li>
+              <li><strong>Comité asesor visible:</strong> 3 perfiles senior externos firman las guías clínicas anuales.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="chip chip-green">Stack técnico</span>
+            <h3>SaaS multi-tenant + pipeline RAG propio</h3>
+            <ul>
+              <li><strong>Pipeline RAG de contenido:</strong> corpus clínico validado × evaluación del empleado → ruta formativa personalizada servida N veces.</li>
+              <li><strong>Personalización por perfil:</strong> rol, sector, equipo, riesgo y engagement deciden el siguiente contenido.</li>
+              <li><strong>Trazabilidad FUNDAE nativa:</strong> logs de asistencia, progreso, evaluación final y firma digital. El expediente se genera solo.</li>
+              <li><strong>Privacy by design:</strong> RRHH solo ve métricas agregadas (k-anonimity ≥ 5). Datos clínicos individuales invisibles.</li>
+              <li><strong>Integraciones:</strong> HRIS (Factorial, Kenjo, Personio), SSO SAML/OIDC, export XML automatizado al SEPE.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §5.2–5.3</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 10 · Experiencias (empleado + 4 vistas comprador) -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">05.4 – 05.5 · Experiencias</div>
+        <h2 class="slide-title">Un producto, cinco experiencias coordinadas</h2>
+        <p class="slide-subtitle">
+          Si el empleado no abre el producto, el cliente no renueva. Por eso diseñamos primero la experiencia del empleado con promesa de anonimato auditable, y después las vistas de RRHH, PRL, dirección y gestoría.
+        </p>
+        <div class="grid-2-3">
+          <div class="card card-accent pink">
+            <span class="chip chip-pink">Experiencia empleado</span>
+            <h3>Completion rate ≥ 45%</h3>
+            <ul>
+              <li><strong>Onboarding por invitación:</strong> evaluación inicial de 15 min.</li>
+              <li><strong>Plan personalizado:</strong> 3, 6 o 12 semanas según perfil, máx 2 píldoras/sem.</li>
+              <li><strong>Disponibilidad asíncrona:</strong> 90% del contenido a su ritmo; workshops reservados en calendario propio.</li>
+              <li><strong>Anonimato garantizado:</strong> RRHH no ve respuesta individual ni progreso nominal. Promesa auditable.</li>
+            </ul>
+          </div>
+          <div class="stack-sm">
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="card">
+                <span class="chip">Vista RRHH</span>
+                <p>Engagement, completion por dpto., temas más consumidos, evolución de indicadores de bienestar <strong>agregados</strong>.</p>
+              </div>
+              <div class="card">
+                <span class="chip chip-green">Vista PRL</span>
+                <p>Evaluación psicosocial por departamento, mapa de riesgo por factores, plan de intervención, informe <strong>exportable ITSS</strong>.</p>
+              </div>
+              <div class="card">
+                <span class="chip chip-yellow">Vista dirección / CFO</span>
+                <p>KPI financiero: euros bonificados, horas acreditadas, reducción de IT psicológica, <strong>compliance score</strong>.</p>
+              </div>
+              <div class="card">
+                <span class="chip chip-muted">Vista gestoría</span>
+                <p>App separada con permisos aislados. Recibe el <strong>expediente auto-generado</strong> por acción y por alumno.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §5.4–5.5</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 11 · Mensaje fiscal honesto                        -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">06.1 · Arquitectura FUNDAE</div>
+        <h2 class="slide-title">El mensaje que resiste a la gestoría</h2>
+        <p class="slide-subtitle">
+          Descartamos «coste cero». Cierra más rápido, pero se rompe en la segunda reunión. El mensaje correcto es el que sobrevive al CFO, a la gestoría y al tiempo.
+        </p>
+        <div class="quote big" style="margin-top:0.5rem;">
+          «Tu empresa cotiza un <strong>0,60% de la base salarial</strong> a FUNDAE. Ese dinero <strong>ya está pagado</strong>.
+          Nosotros lo convertimos en formación de gestión del estrés para toda la plantilla:
+          <span class="text-gradient" style="font-style:normal;font-weight:var(--fw-extra);">hasta un 85% se bonifica en el TC1</span>,
+          el 15% restante es <strong>gasto deducible en el Impuesto de Sociedades</strong>.
+          Coste neto: <strong>10–15% del PVP</strong>. De paso, cumples con la evaluación psicosocial obligatoria y reduces bajas por IT.»
+        </div>
+        <div class="row" style="margin-top: 1.25rem; gap: 0.85rem;">
+          <span class="chip chip-green">Resiste al CFO</span>
+          <span class="chip">Lo valida cualquier gestoría</span>
+          <span class="chip chip-yellow">Aguanta la segunda reunión</span>
+          <span class="chip chip-pink">Se renueva año tras año</span>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §6.1</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 12 · Cálculo FUNDAE típico                         -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">06.1 · Cálculo replicable</div>
+        <h2 class="slide-title">Empresa 200 empleados · Pack M (15.000 €)</h2>
+        <p class="slide-subtitle">
+          Cualquier gestoría reproduce este cálculo con los datos reales del cliente en 10 minutos.
+          Esa es la diferencia entre un mensaje que cierra y un mensaje que <strong>renueva</strong>.
+        </p>
+        <div class="grid-3-2">
+          <table>
+            <thead>
+              <tr><th>Concepto</th><th class="td-num">Importe</th><th>Notas</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">PVP pack M (150 licencias anuales)</td>
+                <td class="td-num td-strong">15.000 €</td>
+                <td>Plataforma + contenido + informe PRL</td>
+              </tr>
+              <tr>
+                <td>Crédito FUNDAE estimado (200 empleados)</td>
+                <td class="td-num">~24.000 €</td>
+                <td>Función de base salarial real</td>
+              </tr>
+              <tr>
+                <td>Bonificación FUNDAE aplicable</td>
+                <td class="td-num">~12.750 €</td>
+                <td>≈85% del PVP</td>
+              </tr>
+              <tr>
+                <td>Coste bruto tras FUNDAE</td>
+                <td class="td-num">~2.250 €</td>
+                <td>A cargo del cliente vía caja</td>
+              </tr>
+              <tr>
+                <td>Deducción IS (25% sobre 2.250 €)</td>
+                <td class="td-num">~560 €</td>
+                <td>Gasto de formación deducible</td>
+              </tr>
+              <tr class="row-highlight">
+                <td class="td-strong">Coste neto final</td>
+                <td class="td-num td-strong">~1.690 €</td>
+                <td>≈ <strong>11% del PVP</strong> · verificable por gestoría</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="stack-sm">
+            <div class="stat-card">
+              <span class="stat-eyebrow">Coste neto</span>
+              <span class="stat-value text-gradient">~11%</span>
+              <span class="stat-label">Del PVP total del pack</span>
+            </div>
+            <div class="card">
+              <span class="caption">Dispersión realista</span>
+              <p>Empresas con salarios altos agotan más crédito y llegan al 85%. Mix teleformación vs. aula virtual modifica el %. En propuesta real aterrizamos el % exacto tras 10 min de preguntas.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §6.1</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 13 · Blindaje regulatorio                          -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">06.2 – 06.4 · Blindaje regulatorio</div>
+        <h2 class="slide-title">El riesgo FUNDAE es existencial — lo tratamos como tal</h2>
+        <p class="slide-subtitle">
+          Si ITSS, FUNDAE o AEAT reclasifican una acción como «servicio», la bonificación se cae. Toda la arquitectura del producto está diseñada para resistir ese escrutinio.
+        </p>
+        <div class="grid-3">
+          <div class="card card-accent">
+            <span class="caption">06.2 · Diseño RD 694/2017</span>
+            <h3>Cinco elementos críticos por acción</h3>
+            <ul>
+              <li>Denominación, código, familia, duración en horas justificables</li>
+              <li>Modalidad documentada: teleformación / aula virtual / presencial</li>
+              <li>Material lectivo + guía del alumno + prueba de evaluación</li>
+              <li>Tutor acreditado con CV aceptado por FUNDAE</li>
+              <li>Evaluación final + firma digital trazable por alumno</li>
+            </ul>
+          </div>
+          <div class="card card-accent violet">
+            <span class="caption">06.3 · Acreditación + concierto previo</span>
+            <h3>Póliza de seguros barata</h3>
+            <ul>
+              <li><strong>Entidad organizadora</strong> acreditada (o alianza con gestoría top-10 desde fase 1)</li>
+              <li><strong>Concierto previo FUNDAE</strong> en acciones complejas antes de comercializarlas</li>
+              <li><strong>Dictamen técnico externo</strong> por acción (~1.500–2.500 €) antes del lanzamiento</li>
+            </ul>
+          </div>
+          <div class="card card-accent pink">
+            <span class="caption">06.4 · Documentación continua</span>
+            <h3>Los 5 documentos que pide auditoría — auto-generados</h3>
+            <ul>
+              <li>Expediente de acción formativa</li>
+              <li>Listado alumnos + datos laborales (sync HRIS)</li>
+              <li>Controles de asistencia y progreso (logs)</li>
+              <li>Prueba de evaluación final + notas (4 años)</li>
+              <li>Firma digital eIDAS por alumno</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote" style="margin-top: 1rem;">
+          <strong>Simulacro de auditoría cada 6 meses</strong> con auditor externo. ~4–6 K€/año. Posiblemente el dinero mejor gastado de toda la operación.
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §6.2–6.4</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 14 · Plan B si FUNDAE cambia                       -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">06.5 · Plan B</div>
+        <h2 class="slide-title">Qué pasa si FUNDAE cambia</h2>
+        <p class="slide-subtitle">
+          Un producto robusto debe sobrevivir a un recorte del crédito. Tenemos tres palancas de defensa independientes, que no dependen entre sí.
+        </p>
+        <div class="grid-3">
+          <div class="card card-accent">
+            <span class="chip chip-green">Palanca 1</span>
+            <h3>Obligación PRL pura</h3>
+            <p>El informe PRL psicosocial tiene valor propio — es obligación legal con riesgo de multa.
+            <strong>Ticket sostenible: 3–5 K€</strong> por evaluación sin bonificación, con márgenes razonables.</p>
+          </div>
+          <div class="card card-accent violet">
+            <span class="chip">Palanca 2</span>
+            <h3>Deducibilidad IS</h3>
+            <p>Aunque FUNDAE se recorte, el gasto de formación <strong>sigue siendo deducible al 25%</strong> en Impuesto de Sociedades. El mensaje se ajusta, no se rompe.</p>
+          </div>
+          <div class="card card-accent yellow">
+            <span class="chip chip-yellow">Palanca 3</span>
+            <h3>Datos + ROI</h3>
+            <p>Con 30+ clientes acumulando datos de reducción IT y rotación, el caso de negocio <strong>se justifica sin bonificación</strong>. Es el moat de datos.</p>
+          </div>
+        </div>
+        <div class="quote big" style="margin-top: 1.25rem;">
+          «FUNDAE es el acelerador, no la razón de ser. Si desaparece, el producto se ralentiza. <strong>No muere.</strong>»
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §6.5</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 15 · Gancho comercial (script ganador)             -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">07 · Gancho comercial</div>
+        <h2 class="slide-title">El script FUNDAE-first gana a los otros dos</h2>
+        <p class="slide-subtitle">
+          Convierte una conversación de gasto en una conversación de optimización de presupuesto ya provisionado.
+          Es la diferencia entre <em>pedir dinero</em> y <em>recuperar dinero</em>.
+        </p>
+        <div class="grid-3-2" style="gap: 1.25rem;">
+          <div class="quote violet">
+            «Tu empresa está pagando cada mes una cuota de formación profesional a FUNDAE que, si no usas antes de diciembre, <strong>recupera el Tesoro</strong>. Nosotros la convertimos en formación de gestión del estrés para toda tu plantilla: hasta un 85% se bonifica en el TC1, el resto es deducible en IS. Coste neto: 10–15%. ¿Cuánto crédito tienes sin consumir este año?»
+          </div>
+          <table>
+            <thead>
+              <tr><th>Script</th><th>Reacción RRHH</th><th class="td-num">Ciclo</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">PRL-first</td>
+                <td>«Ya tengo servicio de prevención.» Presupuesto nuevo a justificar.</td>
+                <td class="td-num">4–9 meses</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Wellbeing-first</td>
+                <td>«Interesante, lo vemos en 2027.» Sin urgencia.</td>
+                <td class="td-num">6–12 meses</td>
+              </tr>
+              <tr class="row-highlight">
+                <td class="td-strong">FUNDAE-first</td>
+                <td>«¿Cuánto tengo sin usar? Llámame mañana.» Urgencia de cierre anual.</td>
+                <td class="td-num">2–4 meses</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §7.1–7.2</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 16 · Narrativa por perfil                          -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">07.3 · Narrativa por perfil</div>
+        <h2 class="slide-title">Cuatro mensajes, una sola plataforma</h2>
+        <p class="slide-subtitle">
+          Cada perfil interno del cliente escucha la historia que le importa. Todas son verdaderas, todas son coherentes entre sí.
+        </p>
+        <div class="grid-4">
+          <div class="card card-accent">
+            <span class="chip chip-green">RRHH</span>
+            <p>«Activas tu crédito FUNDAE con un programa que la gente <strong>de verdad usa</strong> (completion 45%+) y reduces bajas por IT psicológica.»</p>
+          </div>
+          <div class="card card-accent violet">
+            <span class="chip">PRL</span>
+            <p>«Generas el <strong>informe de evaluación psicosocial continua</strong> que la ITSS espera, con trazabilidad por departamento y plan de acción auditable.»</p>
+          </div>
+          <div class="card card-accent yellow">
+            <span class="chip chip-yellow">Dirección / CFO</span>
+            <p>«Coste neto 10–15% del PVP tras FUNDAE e IS, con dashboard que cuantifica <strong>euros bonificados, horas acreditadas y reducción de absentismo</strong>.»</p>
+          </div>
+          <div class="card card-accent pink">
+            <span class="chip chip-pink">IT / DPO</span>
+            <p>«SSO, datos clínicos individuales nunca visibles para RRHH, <strong>ISO 27001</strong> en roadmap, RGPD by design con consentimientos granulares.»</p>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §7.3</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 17 · Pricing — packs                                -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">08.1 · Pricing</div>
+        <h2 class="slide-title">Packs de licencias anuales</h2>
+        <p class="slide-subtitle">
+          La dispersión del % bonificable depende de la base salarial y del mix teleformación / aula virtual. En propuestas reales aterrizamos el % exacto tras 10 min de preguntas.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Pack</th>
+              <th class="td-num">Licencias</th>
+              <th class="td-num">PVP anual</th>
+              <th class="td-num">PVP / lic.</th>
+              <th class="td-num">Bonif. FUNDAE típica</th>
+              <th class="td-num">Coste neto empresa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-strong">S — Essentials</td>
+              <td class="td-num">50</td>
+              <td class="td-num">6.000 €</td>
+              <td class="td-num">120 €</td>
+              <td class="td-num">~75–80%</td>
+              <td class="td-num">~600–900 €</td>
+            </tr>
+            <tr>
+              <td class="td-strong">M — Growth</td>
+              <td class="td-num">150</td>
+              <td class="td-num">15.000 €</td>
+              <td class="td-num">100 €</td>
+              <td class="td-num">~80–85%</td>
+              <td class="td-num">~1.700–2.200 €</td>
+            </tr>
+            <tr>
+              <td class="td-strong">L — Scale</td>
+              <td class="td-num">500</td>
+              <td class="td-num">40.000 €</td>
+              <td class="td-num">80 €</td>
+              <td class="td-num">~80%</td>
+              <td class="td-num">~5.000–7.000 €</td>
+            </tr>
+            <tr>
+              <td class="td-strong">XL — Enterprise</td>
+              <td class="td-num">1.000+</td>
+              <td class="td-num">75–120 K€</td>
+              <td class="td-num">70–75 €</td>
+              <td class="td-num">~70–80%</td>
+              <td class="td-num">~12–25 K€</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top: 0.75rem;">
+          Renovación anclada al ejercicio FUNDAE (enero). Upsell natural de pack cuando crece plantilla. Cross-sell de módulos: onboarding, liderazgo consciente, gestión del conflicto, mediación.
+        </p>
+        <div class="slide-footer">NewCo · Memo v2 · §8.1</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 18 · Unit economics                                -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">08.2 · Unit economics</div>
+        <h2 class="slide-title">Números defendibles en due diligence</h2>
+        <p class="slide-subtitle">
+          Más conservadores que los del memo original, pero sostenibles. La mejora LTV viene de <strong>upsell de pack</strong> y <strong>cross-sell de módulos</strong>, no de precio.
+        </p>
+        <div class="grid-3-2" style="gap: 1.25rem;">
+          <table>
+            <thead>
+              <tr><th>Métrica</th><th class="td-num">Año 1</th><th class="td-num">Año 2</th><th class="td-num">Año 3</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">ARPA (ticket medio anual)</td>
+                <td class="td-num">10.000 €</td><td class="td-num">14.000 €</td><td class="td-num">18.000 €</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Margen bruto</td>
+                <td class="td-num">60%</td><td class="td-num">68%</td><td class="td-num">74%</td>
+              </tr>
+              <tr>
+                <td class="td-strong">CAC blended</td>
+                <td class="td-num">5.000 €</td><td class="td-num">4.000 €</td><td class="td-num">3.000 €</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Payback</td>
+                <td class="td-num">10 meses</td><td class="td-num">6 meses</td><td class="td-num">4 meses</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Churn anual (logo)</td>
+                <td class="td-num">18%</td><td class="td-num">12%</td><td class="td-num">9%</td>
+              </tr>
+              <tr>
+                <td class="td-strong">LTV estimado</td>
+                <td class="td-num">~18 K€</td><td class="td-num">~35 K€</td><td class="td-num">~65 K€</td>
+              </tr>
+              <tr class="row-highlight">
+                <td class="td-strong">LTV / CAC</td>
+                <td class="td-num">3,5×</td><td class="td-num">9×</td><td class="td-num">22×</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="stack-sm">
+            <div class="stat-card">
+              <span class="stat-eyebrow">LTV/CAC año 3</span>
+              <span class="stat-value text-gradient">22×</span>
+              <span class="stat-label">Con payback bajando a 4 meses</span>
+            </div>
+            <div class="card">
+              <span class="caption">Dos palancas</span>
+              <p><strong>Upsell:</strong> el cliente M pasa a L cuando crece plantilla. <strong>Cross-sell:</strong> módulos adicionales se venden como acciones FUNDAE sobre la misma base instalada.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §8.2</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 19 · Mercado TAM/SAM/SOM                           -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">09 · Mercado</div>
+        <h2 class="slide-title">TAM / SAM / SOM</h2>
+        <p class="slide-subtitle">
+          Mercado grande, creciente y con tailwind regulatorio. La Directiva UE 2024 ampliará la obligación psicosocial a empresas ≥20 empleados desde 2027.
+        </p>
+        <div class="grid-3-2" style="gap: 1.5rem; align-items:center;">
+          <div class="tam-rings">
+            <div class="ring ring-tam">
+              <div>
+                <span class="ring-label">TAM</span>
+                <span class="ring-value">~2.500 M€</span>
+              </div>
+            </div>
+            <div class="ring ring-sam">
+              <div>
+                <span class="ring-label">SAM</span>
+                <span class="ring-value">~800 M€</span>
+              </div>
+            </div>
+            <div class="ring ring-som">
+              <div>
+                <span class="ring-label">SOM Y3</span>
+                <span class="ring-value">~5,6 M€</span>
+              </div>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <div class="card">
+              <span class="caption">TAM · 2.500 M€</span>
+              <p>Crédito FUNDAE consumible en España + presupuesto PRL psicosocial en empresas ≥50 empleados.</p>
+            </div>
+            <div class="card">
+              <span class="caption">SAM · 800 M€</span>
+              <p>Empresas ≥50 empleados en sectores con obligación PRL reforzada: servicios, sanidad, educación, transporte, retail, financiero.</p>
+            </div>
+            <div class="card">
+              <span class="caption">SOM · 5,6 M€ ARR (Y3) → 33 M€ ARR (Y5)</span>
+              <p>400 empresas con ticket medio 14 K€ en Y3 → 1.500 empresas con ticket medio 22 K€ en Y5.</p>
+            </div>
+          </div>
+        </div>
+        <p class="small" style="margin-top: 0.75rem;">
+          Vientos de cola: nuevas empresas cruzan el umbral cada año · base cotizable crece 3–5% anual · Directiva UE 2027 amplía obligación a ≥20 emp. · presión ITSS creciente.
+        </p>
+        <div class="slide-footer">NewCo · Memo v2 · §9</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 20 · GTM — 3 fases                                 -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">10 · Go-to-market</div>
+        <h2 class="slide-title">Secuencia reposada, tres fases · validación &gt; calendario</h2>
+        <p class="slide-subtitle">
+          No hay prisa. Un producto en esta intersección vale más si se construye bien. Optimizamos por evidencia, no por hitos mensuales artificiales.
+        </p>
+        <div class="timeline">
+          <div class="phase">
+            <span class="chip chip-yellow">Fase 1 · meses 0–9</span>
+            <h3 style="margin-top:0.5rem;">Descubrimiento y piloto</h3>
+            <ul>
+              <li>v1 con 3 capacidades (autodiagnóstico, micro-learning, informe PRL)</li>
+              <li>2–3 clientes piloto en un vertical (contact centers, sanidad privada, educación o transporte)</li>
+              <li>Acreditación entidad organizadora + primer concierto previo FUNDAE</li>
+              <li><strong>Cierre fase:</strong> 5–8 clientes pagando + primera bonificación cobrada</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <span class="chip">Fase 2 · meses 9–24</span>
+            <h3 style="margin-top:0.5rem;">Validación de canal</h3>
+            <ul>
+              <li>3–5 gestorías FUNDAE activas como distribuidor (revshare 20–25%)</li>
+              <li>Venta directa mid-market en vertical validado</li>
+              <li>Marketplace de 30–50 psicólogos colegiados → workshops y 1-a-1 como upsell</li>
+              <li><strong>Cierre fase:</strong> 25–40 clientes · ARR 350–550 K€ · churn &lt;15%</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <span class="chip chip-green">Fase 3 · meses 24–42</span>
+            <h3 style="margin-top:0.5rem;">Consolidación</h3>
+            <ul>
+              <li>2–3 acuerdos marco con mutuas top-5 (FREMAP, ASEPEYO, Mutua Universal)</li>
+              <li>Enterprise directo: ticket 40–120 K€</li>
+              <li>Marketplaces HR-tech: Factorial, Personio, Kenjo</li>
+              <li><strong>Cierre fase:</strong> 100–150 clientes · ARR 1,5–2 M€ · observatorio de datos activo</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote" style="margin-top: 1.25rem;">
+          «Ningún canal puede pesar más del <strong>40% del pipeline</strong> a partir del año 2. La concentración de canal mata antes que la falta de canal.»
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §10</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 21 · Canales                                       -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">11 · Canales</div>
+        <h2 class="slide-title">Activados en orden de menor CAC</h2>
+        <p class="slide-subtitle">
+          Los canales institucionales (mutuas, enterprise) se trabajan desde el día 1, pero no se esperan resultados antes de 12–18 meses.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:5%;">#</th>
+              <th style="width:28%;">Canal</th>
+              <th>Por qué funciona</th>
+              <th style="width:16%;">Activación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-num td-strong">1</td>
+              <td class="td-strong">Gestorías FUNDAE y consultoras de formación</td>
+              <td>Cartera cautiva de cientos de clientes que ya gestionan su crédito. Revshare 20–25%, ciclo 4–6 semanas.</td>
+              <td><span class="tag green">Día 1</span></td>
+            </tr>
+            <tr>
+              <td class="td-num td-strong">2</td>
+              <td class="td-strong">Venta directa mid-market (50–300 emp.)</td>
+              <td>Ticket sano (6–15 K€), ciclo 8–12 semanas, feedback loop corto sobre producto.</td>
+              <td><span class="tag green">Mes 0–3</span></td>
+            </tr>
+            <tr>
+              <td class="td-num td-strong">3</td>
+              <td class="td-strong">Consultoras PRL / Servicios prevención ajenos</td>
+              <td>Integran nuestra plataforma en su oferta PRL psicosocial. Ciclo 3–5 meses.</td>
+              <td><span class="tag">Mes 9–12</span></td>
+            </tr>
+            <tr>
+              <td class="td-num td-strong">4</td>
+              <td class="td-strong">Mutuas colaboradoras (FREMAP, ASEPEYO, etc.)</td>
+              <td>Relación anual con toda empresa. Credibilidad institucional. Ciclo 6–12 meses.</td>
+              <td><span class="tag">Mes 12–24</span></td>
+            </tr>
+            <tr>
+              <td class="td-num td-strong">5</td>
+              <td class="td-strong">HR-tech (Factorial, Personio, Kenjo)</td>
+              <td>Distribución marketplace, revshare, escala horizontal a mid-market.</td>
+              <td><span class="tag violet">Mes 18–30</span></td>
+            </tr>
+            <tr>
+              <td class="td-num td-strong">6</td>
+              <td class="td-strong">Enterprise directo (&gt;500 empleados)</td>
+              <td>Ticket 40–120 K€. Ciclo 6–9 meses. Apoyo en referencias sectoriales.</td>
+              <td><span class="tag violet">Mes 18+</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="slide-footer">NewCo · Memo v2 · §11</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 22 · Competencia + moat                            -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">12 + 13 · Competencia y moat</div>
+        <h2 class="slide-title">Cuatro capas de moat construidas en orden</h2>
+        <p class="slide-subtitle">
+          Ninguna es suficiente sola. Todas juntas, sí. Replicar el stack completo lleva <strong>3+ años</strong> a un entrante serio.
+        </p>
+        <div class="grid-2" style="gap: 1rem;">
+          <table>
+            <thead>
+              <tr><th>Jugador</th><th>FUNDAE</th><th>Clínica</th><th>PRL</th><th>SaaS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ifeel, Mindgram, Oliva</td><td class="cell-no">No</td><td class="cell-yes">Sí</td><td class="cell-partial">Parc.</td><td class="cell-yes">Sí</td></tr>
+              <tr><td>Clasing, Euroinnova, Femxa</td><td class="cell-yes">Sí</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-yes">Sí</td></tr>
+              <tr><td>Prevensis, Preving, Quirón</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-yes">Sí</td><td class="cell-no">No</td></tr>
+              <tr><td>Gympass, Wellhub</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-yes">Sí</td></tr>
+              <tr><td>Factorial, Personio (wellbeing)</td><td class="cell-partial">Parc.</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-yes">Sí</td></tr>
+              <tr><td>Cobee, Sodexo, Edenred</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-no">No</td><td class="cell-yes">Sí</td></tr>
+              <tr class="row-us"><td class="td-strong">NewCo</td><td class="cell-yes">Sí</td><td class="cell-yes">Sí</td><td class="cell-yes">Sí</td><td class="cell-yes">Sí</td></tr>
+            </tbody>
+          </table>
+          <div class="stack-sm">
+            <div class="card card-accent">
+              <span class="caption">Capa 1 · meses 0–12</span>
+              <h4>Diseño FUNDAE-compliant desde origen</h4>
+              <p class="small">Igualar requiere rediseñar producto entero, no añadir módulo. <strong>12–18 meses de ventaja</strong>.</p>
+            </div>
+            <div class="card card-accent violet">
+              <span class="caption">Capa 2 · meses 12–24</span>
+              <h4>Red clínica: marketplace de 100+ psicólogos</h4>
+              <p class="small">Onboarding propio, evaluación continua y revshare transparente. Replicar = 18 meses.</p>
+            </div>
+            <div class="card card-accent yellow">
+              <span class="caption">Capa 3 · meses 24–36</span>
+              <h4>Datos psicosociales sectoriales</h4>
+              <p class="small">A partir de 100–150 empresas: observatorio vendible a consultoras, mutuas, asociaciones.</p>
+            </div>
+            <div class="card card-accent pink">
+              <span class="caption">Capa 4 · meses 24–48</span>
+              <h4>Relaciones institucionales</h4>
+              <p class="small">Acuerdos marco con mutuas top-5. Rara vez abren dos proveedores en paralelo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §12–13</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 23 · Equipo · Riesgos · Visión                     -->
+      <!-- ================================================= -->
+      <section>
+        <div class="eyebrow">14 + 15 + 16 · Equipo, riesgos y visión</div>
+        <h2 class="slide-title">Ejecución: gente, mitigaciones, horizonte</h2>
+        <p class="slide-subtitle">
+          Núcleo fundador fuerte, mitigaciones operativas en los top-riesgos y una visión a 5 años escrita en fases estratégicas — no en líneas de Excel.
+        </p>
+        <div class="grid-3" style="gap: 0.85rem;">
+          <div class="card">
+            <span class="chip chip-green">Equipo</span>
+            <h4 style="margin:0.25rem 0 0.4rem;">Núcleo fundador + fichajes críticos</h4>
+            <ul>
+              <li><strong>Javi (CEO):</strong> estrategia, capital, escalado comercial</li>
+              <li><strong>COO clínica:</strong> psicóloga colegiada, 500+ pacientes, producto clínico y red</li>
+              <li><strong>CTO / Head of Product</strong> — mes 0–3</li>
+              <li><strong>Compliance Lead FUNDAE</strong> — mes 0–6 (reduce riesgo existencial)</li>
+              <li><strong>Content Lead clínico</strong> — mes 3–6</li>
+              <li><strong>Head of Sales</strong> ex-mutua/gestoría — mes 6–9</li>
+              <li><strong>DPO externo</strong> — desde día 1</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="chip chip-pink">Riesgos top-5 con mitigación</span>
+            <ul>
+              <li><strong>Reclasificación FUNDAE de 1-a-1:</strong> concierto previo + dictamen técnico por acción.</li>
+              <li><strong>Recorte de FUNDAE:</strong> plan B con PRL pura + deducibilidad IS + ROI.</li>
+              <li><strong>Entrada de gigante (Factorial, LinkedIn):</strong> moat clínico + red mutuas antes del mes 18.</li>
+              <li><strong>Escándalo datos salud:</strong> ISO 27001 mes 18 + DPO desde día 1 + k-anonimity ≥5.</li>
+              <li><strong>Confusión con terapia clínica:</strong> producto FORMATIVO por diseño + seguro RC + protocolos derivación.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="chip chip-yellow">Visión 5 años</span>
+            <ul>
+              <li><strong>Año 1 · Anclaje:</strong> 5–8 pilotos · capa 1 moat activa</li>
+              <li><strong>Año 2 · Escala ES:</strong> 25–40 clientes · marketplace clínico 50+</li>
+              <li><strong>Año 3 · Consolidación ibérica:</strong> 100–150 clientes · mutua top-5 · Portugal iniciado</li>
+              <li><strong>Año 4 · Expansión latina:</strong> Portugal estable · entrada México (NOM-035) · 300+ empresas en dataset</li>
+              <li><strong>Año 5 · Operador de referencia:</strong> líder ibérico FUNDAE+salud mental+PRL · 4 capas del moat activas</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slide-footer">NewCo · Memo v2 · §14–16</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- 24 · Cierre                                        -->
+      <!-- ================================================= -->
+      <section data-background-color="transparent" data-state="hero">
+        <div class="eyebrow">17 · Conclusión</div>
+        <h2 class="slide-title">Qué producto estamos construyendo</h2>
+        <p class="slide-subtitle">
+          No es una EAP con factura FUNDAE. No es un catálogo con barniz clínico. No es una consultora PRL con plataforma.
+          Es la primera plataforma diseñada desde cero para operar <strong>simultáneamente en las tres dimensiones</strong>.
+        </p>
+        <ul class="checklist">
+          <li><strong>Mensaje fiscal honesto</strong> — «hasta 85% bonificable + resto deducible». Aguanta CFO, gestoría y tiempo.</li>
+          <li><strong>Blindaje FUNDAE explícito</strong> — entidad organizadora, concierto previo, dictamen técnico, auditoría interna cada 6 meses.</li>
+          <li><strong>Secuencia reposada</strong> — 3 fases de 9, 15 y 18 meses. La validación manda sobre el calendario.</li>
+          <li><strong>Foco vertical en fase 1</strong> — un sector (contact centers, sanidad privada, educación o transporte) antes de extender.</li>
+          <li><strong>Moat por capas</strong> — cumplimiento → red clínica → datos → relaciones institucionales. Cada capa compra tiempo para la siguiente.</li>
+        </ul>
+        <div class="quote big" style="margin-top: 1.25rem;">
+          «El mejor producto posible no es el más ambicioso al inicio, sino el que convierte <strong>cumplimiento regulatorio en hábito</strong> y <strong>datos en moat</strong>. Eso se construye con tiempo, no con velocidad.»
+        </div>
+        <div class="row" style="margin-top: 1.25rem; gap: 1rem; align-items: center;">
+          <span class="caption">Contacto</span>
+          <a href="mailto:javier@performanze.io"><strong>javier@performanze.io</strong></a>
+          <span class="chip chip-muted">Confidencial · Abril 2026 · v2</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      controls: true,
+      controlsTutorial: false,
+      progress: true,
+      slideNumber: "c/t",
+      width: 1440,
+      height: 900,
+      margin: 0.04,
+      minScale: 0.3,
+      maxScale: 1.6,
+      center: false,
+      transition: "fade",
+      transitionSpeed: "fast",
+      backgroundTransition: "fade",
+      pdfSeparateFragments: false,
+      pdfMaxPagesPerSlide: 1,
+    });
+
+    // Aplicar clase del data-state al .slide-background para activar
+    // los gradientes definidos en theme.css (cover, hero, muted...).
+    Reveal.on("ready", applyStateBg);
+    Reveal.on("slidechanged", applyStateBg);
+    function applyStateBg() {
+      document.querySelectorAll(".slide-background").forEach(bg => {
+        bg.classList.remove("cover", "hero", "muted", "dark");
+      });
+      document.querySelectorAll(".slides > section").forEach(sec => {
+        const state = sec.getAttribute("data-state");
+        if (!state) return;
+        const idx = Array.from(sec.parentNode.children).indexOf(sec);
+        const bg = document.querySelectorAll(".slide-background")[idx];
+        if (bg) bg.classList.add(state);
+      });
+    }
+  </script>
+</body>
+</html>

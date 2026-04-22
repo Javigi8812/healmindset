@@ -1,0 +1,197 @@
+/* =============================================================
+   NewCo Deck — Tema reveal.js sobre el Healmind Design System
+   Importa tokens de ../design-system/index.css y los aplica sobre
+   las clases de reveal.js. No sobreescribe reveal.css estructural
+   (layout, transitions); solo tipografía, colores y backgrounds.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   Base reveal
+   ------------------------------------------------------------- */
+.reveal {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal-viewport {
+  background: hsl(var(--background));
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section,
+.reveal .slides > section > section {
+  padding: 2.25rem 3.25rem 3rem;
+  box-sizing: border-box;
+  text-align: left;
+  height: 100%;
+}
+
+/* -------------------------------------------------------------
+   Escala tipográfica
+   ------------------------------------------------------------- */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: var(--font-sans);
+  color: hsl(var(--foreground));
+  margin: 0 0 0.75rem;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-transform: none;
+  text-align: left;
+}
+
+.reveal h1 {
+  font-size: 3.25rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.05;
+}
+
+.reveal h2 {
+  font-size: 2.25rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+
+.reveal h3 {
+  font-size: 1.5rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+}
+
+.reveal h4 {
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.reveal p {
+  font-size: 1rem;
+  line-height: var(--lh-relaxed);
+  color: hsl(var(--foreground));
+  margin: 0 0 0.75rem;
+}
+
+.reveal .lead {
+  font-size: 1.125rem;
+  line-height: var(--lh-relaxed);
+  color: hsl(var(--muted-foreground));
+}
+
+.reveal .caption {
+  font-size: 0.75rem;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  font-weight: var(--fw-semibold);
+}
+
+.reveal .small {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: hsl(var(--muted-foreground));
+}
+
+.reveal strong { font-weight: var(--fw-bold); }
+.reveal em     { font-style: italic; color: hsl(var(--foreground)); }
+
+.reveal ul, .reveal ol {
+  margin: 0.25rem 0 0 1.25rem;
+  padding: 0;
+}
+.reveal ul li, .reveal ol li {
+  margin: 0.35rem 0;
+  line-height: var(--lh-relaxed);
+  font-size: 1rem;
+}
+.reveal ul { list-style: none; margin-left: 0; }
+.reveal ul li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.reveal ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(var(--primary));
+}
+
+.reveal a {
+  color: hsl(var(--brand-violet-700));
+  text-decoration: none;
+  border-bottom: 1px dashed hsl(var(--brand-violet-300));
+}
+
+/* -------------------------------------------------------------
+   Gradientes y ayudantes de color
+   ------------------------------------------------------------- */
+.reveal .text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* -------------------------------------------------------------
+   Backgrounds por tipo de slide
+   Asignados vía data-background en cada section.
+   ------------------------------------------------------------- */
+.reveal .slide-background.cover { background: var(--gradient-hero-v) !important; }
+.reveal .slide-background.hero  { background: var(--gradient-hero) !important; }
+.reveal .slide-background.muted { background: hsl(var(--muted)) !important; }
+.reveal .slide-background.dark  { background: hsl(var(--neutral-950)) !important; }
+
+/* -------------------------------------------------------------
+   Controls & progress bar en verde marca
+   ------------------------------------------------------------- */
+.reveal .controls {
+  color: hsl(var(--primary));
+}
+.reveal .controls button {
+  opacity: 0.65;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.reveal .controls button:hover { opacity: 1; }
+
+.reveal .progress {
+  color: hsl(var(--primary));
+  height: 4px;
+  background: hsl(var(--border));
+}
+.reveal .progress span {
+  background: hsl(var(--primary));
+  transition: width 200ms ease-out;
+}
+
+/* -------------------------------------------------------------
+   Slide number discreto
+   ------------------------------------------------------------- */
+.reveal .slide-number {
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  right: 1.5rem;
+  bottom: 1rem;
+}
+
+/* -------------------------------------------------------------
+   Print / PDF tweaks
+   ------------------------------------------------------------- */
+@media print {
+  .reveal .slides section { padding: 2.5rem 3rem; }
+}

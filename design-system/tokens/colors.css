@@ -1,0 +1,163 @@
+/* =============================================================
+   Healmind — Color Tokens
+   Extraídos del build de producción de https://healmind.care/es
+   Formato: valores HSL sin función (consumidos vía `hsl(var(--token))`)
+   ============================================================= */
+
+:root {
+  /* ----------------------------------------------------------
+     Neutrales
+     ---------------------------------------------------------- */
+  --neutral-0:    0 0% 100%;
+  --neutral-50:   0 0% 96%;
+  --neutral-100:  0 0% 91%;
+  --neutral-200:  0 0% 82%;
+  --neutral-300:  0 0% 69%;
+  --neutral-400:  0 0% 53%;
+  --neutral-500:  0 0% 42%;
+  --neutral-600:  0 0% 37%;
+  --neutral-700:  0 0% 31%;
+  --neutral-800:  0 0% 27%;
+  --neutral-900:  0 0% 24%;
+  --neutral-950:  0 0% 1%;
+
+  /* ----------------------------------------------------------
+     Brand — Green (color primario: calma, salud, confianza)
+     ---------------------------------------------------------- */
+  --brand-green-50:  159 89% 92%;
+  --brand-green-100: 159 89% 86%;
+  --brand-green-200: 159 89% 80%;
+  --brand-green-300: 159 70% 70%;
+  --brand-green-400: 159 55% 58%;
+  --brand-green-500: 159 45% 50%;
+  --brand-green-600: 159 50% 42%;
+  --brand-green-700: 159 55% 34%;
+  --brand-green-800: 159 60% 26%;
+  --brand-green-900: 159 65% 18%;
+
+  /* ----------------------------------------------------------
+     Brand — Violet (secundario: introspección, emoción)
+     ---------------------------------------------------------- */
+  --brand-violet-50:  260 47% 94%;
+  --brand-violet-100: 259 42% 88%;
+  --brand-violet-200: 260 35% 81%;
+  --brand-violet-300: 259 32% 74%;
+  --brand-violet-400: 260 35% 69%;
+  --brand-violet-500: 260 28% 67%;
+  --brand-violet-600: 260 31% 60%;
+  --brand-violet-700: 260 37% 50%;
+  --brand-violet-800: 260 45% 41%;
+  --brand-violet-900: 260 55% 30%;
+
+  /* ----------------------------------------------------------
+     Brand — Pink (acento cálido, empatía)
+     ---------------------------------------------------------- */
+  --brand-pink-50:  0 70% 95%;
+  --brand-pink-100: 0 62% 89%;
+  --brand-pink-200: 0 52% 83%;
+  --brand-pink-300: 0 45% 76%;
+  --brand-pink-400: 0 50% 72%;
+  --brand-pink-500: 1 66% 77%;
+  --brand-pink-600: 0 55% 63%;
+  --brand-pink-700: 0 45% 53%;
+  --brand-pink-800: 0 40% 43%;
+  --brand-pink-900: 0 35% 33%;
+
+  /* ----------------------------------------------------------
+     Brand — Yellow (optimismo, energía suave)
+     ---------------------------------------------------------- */
+  --brand-yellow-50:  46 90% 96%;
+  --brand-yellow-100: 46 85% 91%;
+  --brand-yellow-200: 46 75% 83%;
+  --brand-yellow-300: 46 70% 75%;
+  --brand-yellow-400: 46 75% 70%;
+  --brand-yellow-500: 44 88% 70%;
+  --brand-yellow-600: 44 70% 60%;
+  --brand-yellow-700: 44 55% 48%;
+  --brand-yellow-800: 44 60% 38%;
+  --brand-yellow-900: 44 70% 28%;
+
+  /* ----------------------------------------------------------
+     Tokens semánticos (tema claro)
+     ---------------------------------------------------------- */
+  --background:            0 0% 100%;
+  --foreground:            0 0% 7%;
+
+  --card:                  0 0% 100%;
+  --card-foreground:       0 0% 7%;
+
+  --popover:               0 0% 100%;
+  --popover-foreground:    0 0% 7%;
+
+  --primary:               158 26% 49%;   /* verde marca, botón principal */
+  --primary-foreground:    0 0% 100%;
+
+  --secondary:             260 35% 69%;   /* violeta marca */
+  --secondary-foreground:  0 0% 100%;
+
+  --muted:                 0 0% 96%;
+  --muted-foreground:      0 0% 32%;
+
+  --accent:                260 47% 94%;
+  --accent-foreground:     260 55% 30%;
+
+  --destructive:           0 84.2% 60.2%;
+  --destructive-foreground:0 0% 100%;
+
+  --border:                0 0% 91%;
+  --input:                 0 0% 91%;
+  --ring:                  158 26% 49%;
+
+  /* Sidebar / layout */
+  --sidebar-background:         0 0% 98%;
+  --sidebar-foreground:         240 5.3% 26.1%;
+  --sidebar-primary:            240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent:             240 4.8% 95.9%;
+  --sidebar-accent-foreground:  240 5.9% 10%;
+  --sidebar-border:             220 13% 91%;
+  --sidebar-ring:               217.2 91.2% 59.8%;
+}
+
+/* -------------------------------------------------------------
+   Tema oscuro
+   ------------------------------------------------------------- */
+.dark,
+[data-theme="dark"] {
+  --background:            0 0% 7%;
+  --foreground:            0 0% 96%;
+
+  --card:                  0 0% 10%;
+  --card-foreground:       0 0% 96%;
+
+  --popover:               0 0% 10%;
+  --popover-foreground:    0 0% 96%;
+
+  --primary:               158 26% 49%;
+  --primary-foreground:    0 0% 100%;
+
+  --secondary:             260 35% 50%;
+  --secondary-foreground:  0 0% 100%;
+
+  --muted:                 0 0% 15%;
+  --muted-foreground:      0 0% 60%;
+
+  --accent:                260 30% 20%;
+  --accent-foreground:     260 47% 94%;
+
+  --destructive:           0 62.8% 30.6%;
+  --destructive-foreground:0 0% 100%;
+
+  --border:                0 0% 20%;
+  --input:                 0 0% 20%;
+  --ring:                  158 26% 49%;
+
+  --sidebar-background:         240 5.9% 10%;
+  --sidebar-foreground:         240 4.8% 95.9%;
+  --sidebar-primary:            224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent:             240 3.7% 15.9%;
+  --sidebar-accent-foreground:  240 4.8% 95.9%;
+  --sidebar-border:             240 3.7% 15.9%;
+  --sidebar-ring:               217.2 91.2% 59.8%;
+}

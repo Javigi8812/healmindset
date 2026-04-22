@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NewCo · Healmindset — Hub</title>
+  <meta name="description" content="Materiales de producto NewCo — SaaS FUNDAE de salud mental laboral. Memo, deck, design system." />
+
+  <link rel="stylesheet" href="./design-system/index.css" />
+  <link rel="icon" href="./presentation/assets/logo-newco.svg" type="image/svg+xml" />
+
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--gradient-hero-v);
+      font-family: var(--font-sans);
+      color: hsl(var(--foreground));
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(2rem, 6vw, 4rem) 1.5rem 3rem;
+    }
+    .hub {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    header.hub-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--gradient-logo);
+      box-shadow: var(--shadow-md);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      color: hsl(var(--brand-violet-800));
+    }
+    .eyebrow::before {
+      content: "";
+      width: 1.75rem;
+      height: 2px;
+      background: hsl(var(--brand-violet-800));
+      border-radius: 9999px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.05;
+      font-weight: var(--fw-extra);
+      letter-spacing: -0.03em;
+      margin: 0;
+      max-width: 20ch;
+    }
+    h1 .grad {
+      background-image: var(--gradient-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p.lede {
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: hsl(var(--neutral-800));
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    .chips {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: var(--fw-bold);
+      border-radius: 9999px;
+      background: hsl(var(--brand-violet-100));
+      color: hsl(var(--brand-violet-800));
+      line-height: 1;
+    }
+    .chip.g { background: hsl(var(--brand-green-100));  color: hsl(var(--brand-green-800)); }
+    .chip.y { background: hsl(var(--brand-yellow-100)); color: hsl(var(--brand-yellow-900)); }
+    .chip.p { background: hsl(var(--brand-pink-100));   color: hsl(var(--brand-pink-800)); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    a.card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 1.25rem 1.4rem;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: hsl(var(--foreground));
+      transition:
+        transform var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out),
+        border-color var(--duration-base) var(--ease-out);
+      border-left: 4px solid hsl(var(--primary));
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: hsl(var(--primary));
+    }
+    a.card.violet { border-left-color: hsl(var(--brand-violet-600)); }
+    a.card.pink   { border-left-color: hsl(var(--brand-pink-600));   }
+    a.card.yellow { border-left-color: hsl(var(--brand-yellow-600)); }
+
+    a.card .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    a.card .caption {
+      font-size: 0.7rem;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+    }
+    a.card h2 {
+      font-size: 1.125rem;
+      font-weight: var(--fw-bold);
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    a.card p {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: hsl(var(--neutral-700));
+      margin: 0;
+    }
+    a.card .arrow {
+      font-size: 1rem;
+      color: hsl(var(--muted-foreground));
+      transition: transform var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+    }
+    a.card:hover .arrow {
+      color: hsl(var(--primary));
+      transform: translateX(3px);
+    }
+    a.card .aux {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.65rem;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      border-radius: 9999px;
+      background: hsl(var(--muted));
+      color: hsl(var(--muted-foreground));
+    }
+
+    section.assets {
+      margin-top: 2rem;
+      padding: 1.25rem 1.4rem;
+      background: hsl(var(--card) / 0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius-2xl);
+    }
+    section.assets h3 {
+      font-size: 0.85rem;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+      margin: 0 0 0.75rem;
+    }
+    section.assets ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.4rem;
+    }
+    section.assets li { margin: 0; }
+    section.assets a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.875rem;
+      font-weight: var(--fw-semibold);
+      color: hsl(var(--foreground));
+      text-decoration: none;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed hsl(var(--border));
+      width: fit-content;
+    }
+    section.assets a:hover {
+      color: hsl(var(--primary));
+      border-bottom-color: hsl(var(--primary));
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.75rem;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      font-weight: var(--fw-semibold);
+      text-align: center;
+    }
+    footer a {
+      color: hsl(var(--brand-violet-800));
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="hub">
+
+  <header class="hub-head">
+    <div class="mark" aria-hidden="true"></div>
+    <span class="eyebrow">NewCo · Healmindset · Abril 2026</span>
+    <h1>SaaS FUNDAE de <span class="grad">salud mental laboral</span>.<br/>Materiales de producto.</h1>
+    <p class="lede">
+      Plataforma de formación bonificable que además resuelve PRL psicosocial como cumplimiento normativo «de regalo».
+      Aquí tienes los tres materiales del proyecto: el memo breve de 5 páginas, el deck completo y el design system.
+    </p>
+    <div class="chips">
+      <span class="chip g">Hasta 85% bonificable</span>
+      <span class="chip">+ resto deducible en IS</span>
+      <span class="chip y">Coste neto 10–15% del PVP</span>
+    </div>
+  </header>
+
+  <div class="cards">
+
+    <a class="card" href="./presentation/por-que-newco.html">
+      <div class="card-head">
+        <span class="caption">Memo breve · 5 páginas</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <h2>Por qué NewCo, por qué ahora</h2>
+      <p>Ensayo de 5 páginas A4 que argumenta la tesis: oportunidad, hueco de mercado, tesis de producto, moat y timing.</p>
+      <div class="aux">
+        <span class="tag">HTML</span>
+        <span class="tag">5 pág.</span>
+      </div>
+    </a>
+
+    <a class="card violet" href="./presentation/">
+      <div class="card-head">
+        <span class="caption">Deck completo · 24 slides</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <h2>Memo de Producto v2 · deck</h2>
+      <p>Presentación reveal.js con las 17 secciones del memo agrupadas en 24 slides: problema, producto, FUNDAE, pricing, moat, visión.</p>
+      <div class="aux">
+        <span class="tag">reveal.js</span>
+        <span class="tag">16:9</span>
+      </div>
+    </a>
+
+    <a class="card yellow" href="./design-system/preview.html">
+      <div class="card-head">
+        <span class="caption">Design system</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <h2>Healmind DS · tokens y preview</h2>
+      <p>Tokens HSL + tipografía Baloo 2 + componentes base, extraídos del build de producción de healmind.care. Preview visual con todos los tokens.</p>
+      <div class="aux">
+        <span class="tag">CSS</span>
+        <span class="tag">Tailwind preset</span>
+      </div>
+    </a>
+
+  </div>
+
+  <section class="assets">
+    <h3>Descargas directas</h3>
+    <ul>
+      <li><a href="./presentation/Por_Que_NewCo.pdf">↓ Por_Que_NewCo.pdf <span style="font-weight:400;color:hsl(var(--muted-foreground));">(5 pág · 890 KB)</span></a></li>
+      <li><a href="./presentation/NewCo_Memo_Producto_v2.pdf">↓ NewCo_Memo_Producto_v2.pdf <span style="font-weight:400;color:hsl(var(--muted-foreground));">(24 slides · 4.8 MB)</span></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Confidencial · javier@performanze.io · <a href="https://github.com/Javigi8812/healmindset">github.com/Javigi8812/healmindset</a>
+  </footer>
+
+</div>
+</body>
+</html>

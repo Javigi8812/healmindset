@@ -1,0 +1,9 @@
+/* =============================================================
+   Healmind Design System — Entry point
+   Importa todos los tokens en orden.
+   ============================================================= */
+
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/components.css";

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/design-system/fonts/(.*).woff2",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Content-Type",  "value": "font/woff2" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(.*).pdf",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Content-Type",  "value": "application/pdf" }
+      ]
+    },
+    {
+      "source": "/design-system/(.*).css",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" },
+        { "key": "Content-Type",  "value": "text/css; charset=utf-8" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/deck",     "destination": "/presentation/",                      "permanent": false },
+    { "source": "/por-que",  "destination": "/presentation/por-que-newco",         "permanent": false },
+    { "source": "/memo",     "destination": "/presentation/Por_Que_NewCo.pdf",     "permanent": false },
+    { "source": "/deck.pdf", "destination": "/presentation/NewCo_Memo_Producto_v2.pdf", "permanent": false }
+  ]
+}

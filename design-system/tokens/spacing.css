@@ -1,0 +1,91 @@
+/* =============================================================
+   Healmind — Spacing, radius, shadows, motion
+   Escala compatible con Tailwind (base 0.25rem).
+   ============================================================= */
+
+:root {
+  /* Espaciado (step = 4px) */
+  --space-0:   0;
+  --space-1:   0.25rem;  /*   4px */
+  --space-2:   0.5rem;   /*   8px */
+  --space-3:   0.75rem;  /*  12px */
+  --space-4:   1rem;     /*  16px */
+  --space-5:   1.25rem;  /*  20px */
+  --space-6:   1.5rem;   /*  24px */
+  --space-8:   2rem;     /*  32px */
+  --space-10:  2.5rem;   /*  40px */
+  --space-12:  3rem;     /*  48px */
+  --space-16:  4rem;     /*  64px */
+  --space-20:  5rem;     /*  80px */
+  --space-24:  6rem;     /*  96px */
+  --space-32:  8rem;     /* 128px */
+
+  /* Radius — token base extraído del build (--radius: .75rem) */
+  --radius:      0.75rem;
+  --radius-sm:   calc(var(--radius) - 4px); /* 0.5rem */
+  --radius-md:   calc(var(--radius) - 2px); /* 0.625rem */
+  --radius-lg:   var(--radius);             /* 0.75rem */
+  --radius-xl:   1rem;
+  --radius-2xl:  1.5rem;
+  --radius-full: 9999px;
+
+  /* Sombras (estilo calmado, bordes suaves) */
+  --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.04);
+  --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.06),
+               0 1px 2px -1px hsl(0 0% 0% / 0.06);
+  --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.08),
+               0 2px 4px -2px hsl(0 0% 0% / 0.04);
+  --shadow-lg: 0 12px 24px -6px hsl(0 0% 0% / 0.10),
+               0 4px 8px -4px hsl(0 0% 0% / 0.06);
+  --shadow-xl: 0 24px 48px -12px hsl(0 0% 0% / 0.18);
+
+  /* Foco accesible */
+  --shadow-focus: 0 0 0 3px hsl(var(--ring) / 0.35);
+
+  /* Contenedor */
+  --container-max: 1200px;
+  --container-px:  1.5rem;
+
+  /* Motion */
+  --duration-fast:    120ms;
+  --duration-base:    200ms;
+  --duration-slow:    320ms;
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* -------------------------------------------------------------
+   Gradientes de marca (inspirados en el hero)
+   ------------------------------------------------------------- */
+:root {
+  /* Fondo principal del hero: amarillo cálido → lila → mint */
+  --gradient-hero: linear-gradient(
+    120deg,
+    hsl(var(--brand-yellow-50))  0%,
+    hsl(var(--brand-violet-50)) 50%,
+    hsl(var(--brand-green-50)) 100%
+  );
+
+  /* Variante vertical */
+  --gradient-hero-v: linear-gradient(
+    180deg,
+    hsl(var(--brand-yellow-50))  0%,
+    hsl(var(--brand-violet-50)) 55%,
+    hsl(var(--brand-green-50)) 100%
+  );
+
+  /* Gradiente texto (como “ansiedad y burnout”) verde→violeta */
+  --gradient-text: linear-gradient(
+    90deg,
+    hsl(var(--brand-green-600)) 0%,
+    hsl(var(--brand-violet-700)) 100%
+  );
+
+  /* Chip logo brand — naranja→rosa→violeta del favicon */
+  --gradient-logo: linear-gradient(
+    135deg,
+    hsl(var(--brand-yellow-400)) 0%,
+    hsl(var(--brand-pink-400))   50%,
+    hsl(var(--brand-violet-400)) 100%
+  );
+}

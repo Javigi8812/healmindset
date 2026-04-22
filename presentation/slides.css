@@ -1,0 +1,488 @@
+/* =============================================================
+   NewCo Deck — Layouts por tipo de slide
+   Componentes específicos del deck (no presentes en el DS).
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   Cabecera común (eyebrow + título)
+   ------------------------------------------------------------- */
+.reveal .slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.reveal .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: hsl(var(--brand-violet-700));
+}
+.reveal .eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: hsl(var(--brand-violet-700));
+  border-radius: 9999px;
+}
+
+.reveal .slide-title {
+  font-size: 2.25rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
+  margin: 0 0 0.5rem;
+}
+
+.reveal .slide-subtitle {
+  font-size: 1.0625rem;
+  line-height: var(--lh-relaxed);
+  color: hsl(var(--muted-foreground));
+  max-width: 60ch;
+  margin: 0 0 1.5rem;
+}
+
+/* Footer sutil con marca + nº página (reveal ya pinta número,
+   aquí solo una marca textual) */
+.reveal .slide-footer {
+  position: absolute;
+  left: 4rem;
+  bottom: 1.1rem;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+}
+
+/* -------------------------------------------------------------
+   Cover (wrapper inside <section> para no romper display de reveal)
+   ------------------------------------------------------------- */
+.reveal .cover-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  height: 100%;
+}
+.reveal .cover-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--gradient-logo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: var(--fw-extra);
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  box-shadow: var(--shadow-lg);
+}
+.reveal .cover-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: hsl(var(--brand-violet-800));
+}
+.reveal .cover-title {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: var(--fw-extra);
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 22ch;
+}
+.reveal .cover-tagline {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: hsl(var(--neutral-700));
+  max-width: 46ch;
+  margin: 0;
+}
+.reveal .cover-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* -------------------------------------------------------------
+   Section divider (no usado por ahora, disponible)
+   ------------------------------------------------------------- */
+.reveal .divider-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+.reveal .divider-number {
+  font-size: 0.875rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: hsl(var(--brand-violet-800));
+  margin-bottom: 0.5rem;
+}
+.reveal .divider-title {
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: var(--fw-extra);
+  letter-spacing: -0.03em;
+}
+
+/* -------------------------------------------------------------
+   Chips & badges (herencia del DS + variantes "big")
+   ------------------------------------------------------------- */
+.reveal .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  border-radius: 9999px;
+  background: hsl(var(--brand-violet-100));
+  color: hsl(var(--brand-violet-800));
+  line-height: 1;
+}
+.reveal .chip-green  { background: hsl(var(--brand-green-100));  color: hsl(var(--brand-green-800)); }
+.reveal .chip-pink   { background: hsl(var(--brand-pink-100));   color: hsl(var(--brand-pink-800)); }
+.reveal .chip-yellow { background: hsl(var(--brand-yellow-100)); color: hsl(var(--brand-yellow-900)); }
+.reveal .chip-muted  { background: hsl(var(--muted));            color: hsl(var(--muted-foreground)); }
+
+/* -------------------------------------------------------------
+   Cards
+   ------------------------------------------------------------- */
+.reveal .card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-2xl);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.reveal .card h3 { font-size: 1.125rem; margin: 0; }
+.reveal .card p  { font-size: 0.9375rem; line-height: 1.5; margin: 0; color: hsl(var(--foreground)); }
+.reveal .card .caption { margin: 0; }
+
+.reveal .card-accent {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.reveal .card-accent::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 3px;
+  border-radius: 9999px;
+  background: hsl(var(--primary));
+}
+.reveal .card-accent.violet::before { background: hsl(var(--brand-violet-600)); }
+.reveal .card-accent.pink::before   { background: hsl(var(--brand-pink-600)); }
+.reveal .card-accent.yellow::before { background: hsl(var(--brand-yellow-600)); }
+
+/* Tarjeta "stat" grande (números hero) */
+.reveal .stat-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-2xl);
+  padding: 1.5rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.reveal .stat-card .stat-value {
+  font-size: 2.5rem;
+  font-weight: var(--fw-extra);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: hsl(var(--foreground));
+}
+.reveal .stat-card .stat-label {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.35;
+}
+.reveal .stat-card .stat-eyebrow {
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: hsl(var(--brand-violet-700));
+}
+
+/* Badge numérico para listas "1..N" */
+.reveal .num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: hsl(var(--brand-green-200));
+  color: hsl(var(--brand-green-900));
+  font-weight: var(--fw-bold);
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------
+   Layouts de grid reutilizables
+   ------------------------------------------------------------- */
+.reveal .grid-2    { display: grid; grid-template-columns: 1fr 1fr;       gap: 1rem; }
+.reveal .grid-3    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.reveal .grid-4    { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+.reveal .grid-5    { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+.reveal .grid-2-3  { display: grid; grid-template-columns: 2fr 3fr;       gap: 1.25rem; }
+.reveal .grid-3-2  { display: grid; grid-template-columns: 3fr 2fr;       gap: 1.25rem; }
+.reveal .stack     { display: flex; flex-direction: column; gap: 0.75rem; }
+.reveal .stack-sm  { display: flex; flex-direction: column; gap: 0.5rem; }
+.reveal .row       { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+/* -------------------------------------------------------------
+   Tablas
+   ------------------------------------------------------------- */
+.reveal table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.reveal table thead th {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  font-weight: var(--fw-semibold);
+  font-size: 0.75rem;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: none;
+}
+.reveal table tbody td {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid hsl(var(--border));
+  vertical-align: top;
+  line-height: 1.4;
+}
+.reveal table tbody tr:first-child td {
+  border-top: none;
+}
+.reveal table .td-strong { font-weight: var(--fw-semibold); }
+.reveal table .td-num    { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reveal table tr.row-highlight td {
+  background: hsl(var(--brand-green-50));
+  font-weight: var(--fw-semibold);
+}
+
+/* -------------------------------------------------------------
+   Quote / callout
+   ------------------------------------------------------------- */
+.reveal .quote {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+  border-left: 4px solid hsl(var(--primary));
+  background: hsl(var(--brand-green-50) / 0.5);
+  border-radius: var(--radius-xl);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: hsl(var(--neutral-800));
+  font-weight: var(--fw-medium);
+  font-style: italic;
+}
+.reveal .quote.violet {
+  border-left-color: hsl(var(--brand-violet-600));
+  background: hsl(var(--brand-violet-50));
+}
+.reveal .quote.pink {
+  border-left-color: hsl(var(--brand-pink-600));
+  background: hsl(var(--brand-pink-50));
+}
+.reveal .quote.big { font-size: 1.375rem; line-height: 1.45; }
+
+/* -------------------------------------------------------------
+   Tag inline para "vs." / pequeños labels
+   ------------------------------------------------------------- */
+.reveal .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+.reveal .tag.green  { background: hsl(var(--brand-green-100));  color: hsl(var(--brand-green-800)); }
+.reveal .tag.violet { background: hsl(var(--brand-violet-100)); color: hsl(var(--brand-violet-800)); }
+.reveal .tag.pink   { background: hsl(var(--brand-pink-100));   color: hsl(var(--brand-pink-800)); }
+
+/* -------------------------------------------------------------
+   TAM/SAM/SOM — círculos concéntricos
+   ------------------------------------------------------------- */
+.reveal .tam-rings {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  margin: 0 auto;
+}
+.reveal .tam-rings .ring {
+  position: absolute;
+  border-radius: 9999px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1rem;
+  font-weight: var(--fw-bold);
+  color: hsl(var(--foreground));
+  text-align: center;
+}
+.reveal .tam-rings .ring-tam {
+  inset: 0;
+  background: hsl(var(--brand-yellow-100));
+  color: hsl(var(--brand-yellow-900));
+}
+.reveal .tam-rings .ring-sam {
+  inset: 60px;
+  background: hsl(var(--brand-violet-100));
+  color: hsl(var(--brand-violet-900));
+}
+.reveal .tam-rings .ring-som {
+  inset: 140px;
+  background: hsl(var(--brand-green-200));
+  color: hsl(var(--brand-green-900));
+}
+.reveal .tam-rings .ring-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: var(--fw-extra);
+  line-height: 1;
+  margin-top: 0.25rem;
+  letter-spacing: -0.02em;
+}
+.reveal .tam-rings .ring-label {
+  font-size: 0.75rem;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  font-weight: var(--fw-bold);
+}
+
+/* -------------------------------------------------------------
+   Timeline horizontal (GTM)
+   ------------------------------------------------------------- */
+.reveal .timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  position: relative;
+}
+.reveal .timeline::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 0.65rem;
+  height: 2px;
+  background: linear-gradient(90deg,
+    hsl(var(--brand-yellow-300)) 0%,
+    hsl(var(--brand-violet-300)) 50%,
+    hsl(var(--brand-green-300)) 100%);
+  border-radius: 9999px;
+  z-index: 0;
+}
+.reveal .timeline .phase {
+  position: relative;
+  padding-top: 1.75rem;
+}
+.reveal .timeline .phase::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 0.25rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 9999px;
+  background: hsl(var(--primary));
+  border: 3px solid hsl(var(--background));
+  box-shadow: 0 0 0 2px hsl(var(--primary));
+  z-index: 1;
+}
+
+/* -------------------------------------------------------------
+   Matriz competitiva: celdas Sí/No/Parcial
+   ------------------------------------------------------------- */
+.reveal .cell-yes      { color: hsl(var(--brand-green-700));  font-weight: var(--fw-bold); }
+.reveal .cell-no       { color: hsl(var(--muted-foreground)); }
+.reveal .cell-partial  { color: hsl(var(--brand-yellow-800)); font-weight: var(--fw-semibold); }
+.reveal tr.row-us td { background: hsl(var(--brand-green-50)); font-weight: var(--fw-semibold); }
+
+/* -------------------------------------------------------------
+   Checklist (cierre)
+   ------------------------------------------------------------- */
+.reveal .checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reveal .checklist li {
+  position: relative;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.reveal .checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.7rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  background: hsl(var(--brand-green-200));
+  color: hsl(var(--brand-green-900));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: var(--fw-bold);
+}
+.reveal .checklist li strong { color: hsl(var(--foreground)); }
+
+/* -------------------------------------------------------------
+   Helpers
+   ------------------------------------------------------------- */
+.reveal .muted  { color: hsl(var(--muted-foreground)); }
+.reveal .nowrap { white-space: nowrap; }
+.reveal .tight  { letter-spacing: var(--ls-tight); }
+.reveal .divider-thin {
+  height: 1px;
+  background: hsl(var(--border));
+  margin: 0.5rem 0;
+}
